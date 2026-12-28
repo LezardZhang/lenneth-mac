@@ -163,3 +163,11 @@ DM_ROOT="$PWD/d2r-work" bash d2r-mobile/dm/tools/mac_app.sh
 - `Diablo-II-1.0.35.0-dHzQeV/` 和 `repair-pQ2E1X/` 留有历史构建、日志、修复脚本或备份。清理前先核对存档和游戏库引用。
 - `VP/` 中以数字命名的文件是开发期间使用的模拟器状态。部分测试依赖它们。玩家自己的即时存档位于用户资料库。
 - 本工作区包含第三方项目、本地游戏数据、个人存档和构建日志。分享代码时请剔除游戏镜像、密钥、存档和私人路径，保留各子项目的许可与署名。核心许可见 [VP/Runtime/COPYING](VP/Runtime/COPYING)。
+
+## 从私有 GitHub 仓库恢复工作区
+
+[Releases 下载页](https://github.com/LezardZhang/mac-game-workspace/releases)提供应用及大型资源。只玩游戏时下载对应应用即可。Git 中保留源码、测试脚本和第三方项目的版本引用，个人存档和本机测试状态不随仓库发布。
+
+1. 克隆后在根目录执行 `git submodule update --init --recursive`，获取 NX2Apple、nxnative 和 D2R Mobile 的指定版本。
+2. 只在全新检出的 D2R Mobile 子模块中执行 `git -C d2r-mobile apply ../patches/d2r-plus.patch`，恢复本地 Plus 改动。已有修改的工作区无需重复应用。打包 D2R Plus 所需的本地构建缓存和输入数据需另行准备。
+3. 重新构建北欧女神时，将 `VP-build-resources.zip` 解压到仓库根目录，将 `VP.zip` 原样放在 `VP/Source/VP.zip`。执行 `(cd VP && python3 prepare.py && bash build-player.sh)`。也可以直接从已解压的 Lenneth 应用的 `Contents/Resources/Discs/` 复制四个盘位和播放列表到 `VP/Discs/`，跳过镜像准备步骤。

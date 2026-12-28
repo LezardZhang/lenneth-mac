@@ -1,0 +1,1092 @@
+diff --git a/dm/gfx/nvn/c1_full.tsv b/dm/gfx/nvn/c1_full.tsv
+index ee2f96d..1a4c003 100644
+--- a/dm/gfx/nvn/c1_full.tsv
++++ b/dm/gfx/nvn/c1_full.tsv
+@@ -1,4 +1,4 @@
+-# chain b-15cf7ca29eaf 2026-10-11T18:59:52+08:00
++# chain b-6b6f602f105f 2026-12-27T11:33:19+08:00
+ 0039367872c795ef
+ 012944185b7e261c
+ 01c5c7905790325c
+diff --git a/dm/gfx/nvn/dmsh_chain.h b/dm/gfx/nvn/dmsh_chain.h
+index 9a4ccb3..0133f1f 100644
+--- a/dm/gfx/nvn/dmsh_chain.h
++++ b/dm/gfx/nvn/dmsh_chain.h
+@@ -1,3 +1,2 @@
+ // 生成文件（dm/gfx/tools/dmsh_chain.py --header）：本源码树期望的 B 着色器库翻译链版本（缺省选项）；宿主只加载 <库目录>/b-<V>/
+-// Generated file (dm/gfx/tools/dmsh_chain.py --header): the translation chain version of the B shader library expected by this source tree (default options); the host only loads <library dir>/b-<V>/
+-#define DMSH_CHAIN "15cf7ca29eaf"
++#define DMSH_CHAIN "6b6f602f105f"
+diff --git a/dm/gfx/tools/dmsh_chain.lock b/dm/gfx/tools/dmsh_chain.lock
+index cfe4126..8b0f317 100644
+--- a/dm/gfx/tools/dmsh_chain.lock
++++ b/dm/gfx/tools/dmsh_chain.lock
+@@ -1,8 +1,8 @@
+ # 翻译链工具指纹（dmsh_chain.py --update-lock 生成；换工具后重生成并随提交入仓）
+-dmsh_xlate.dll	aff3b70cff6bf29e
+-Ryujinx.Graphics.Shader.dll	72886c0b30bc0016
+-Ryujinx.Common.dll	614dced78b44547d
+-xlate_source	1cc46907ca1ee8d0
+-spirv-cross	c95d3fc88f6ae5f5
+-metal_macosx	Apple metal version 32023.883 (metalfe-32023.883)
+-metal_iphoneos	Apple metal version 32023.883 (metalfe-32023.883)
++dmsh_xlate.dll	76692bf4a3016eb4
++Ryujinx.Graphics.Shader.dll	5200cb011a670672
++Ryujinx.Common.dll	b3dad754cf7931a1
++xlate_source	8eda710a276efe43
++spirv-cross	06aa7f4bfe144d27
++metal_macosx	Apple metal version 32023.928 (metalfe-32023.928.1)
++metal_iphoneos	Apple metal version 32023.928 (metalfe-32023.928.1)
+diff --git a/dm/host/Makefile b/dm/host/Makefile
+index 27c19f3..9c53df6 100644
+--- a/dm/host/Makefile
++++ b/dm/host/Makefile
+@@ -4,7 +4,7 @@ DM_ROOT ?= $(HOME)/dm-work
+ # Minimum system version: the graphics backend (gfx/nvn/nvn_mtl.m) is built entirely on Metal 4, which exists from macOS 26; without stating it explicitly the compiler takes the version of the local system.
+ # The packaging script (tools/mac_app.sh) takes the same number through print-macos-min, writes it into Info.plist, and checks that the number in the executable equals it
+ MACOS_MIN ?= 26.0
+-CFLAGS=-O1 -g -Wall -Wno-unused-function -mmacosx-version-min=$(MACOS_MIN)
++CFLAGS=-DPC_DESKTOP -O1 -g -Wall -Wno-unused-function -mmacosx-version-min=$(MACOS_MIN)
+ MOVIE_FFMPEG ?= 0
+ MOVIE_PREFIX ?=
+ ifeq ($(MOVIE_FFMPEG),1)
+@@ -124,3 +124,5 @@ dmhost: $(SRC) $(GFX) $(LIBDEFLATE) dm.h hle.h dm_input.h front.h touch_mac.h dm
+ # Older-API host (graphics backend without Metal 4, target macOS 15.0): the same tree and the same source, with just one more compile switch; not in the default targets, run make dmhost_m3 when needed
+ dmhost_m3: $(SRC) $(GFX) $(LIBDEFLATE) dm.h hle.h dm_input.h front.h touch_mac.h dm_cursor.h dm_movie_decode.h dm_i18n_tab.h app_mac_overlay.h ../ios/Sources/dm_touch_controls.[ch] ../ios/Sources/dm_rift_hud.h $(GFX_H) $(GENH)
+ 	clang $(CFLAGS_M3) -I. -I../gfx/nvn/include -fobjc-arc -o $@ $(SRC) $(GFX) $(LIBDEFLATE) $(MOVIE_LIBS) -framework Cocoa -framework CoreText -framework QuartzCore -framework Metal -framework AudioToolbox -framework CoreAudio -framework ImageIO -framework UniformTypeIdentifiers -framework GameController -framework Network
++
++dmhost: pc_plus.h pc_backup.inc pc_tick.inc pc_plus_items.inc pc_plus_menu.inc pc_controls.h pc_click.inc pc_input.inc pc_menu.inc pc_menu_actions.inc
+diff --git a/dm/host/app_mac.m b/dm/host/app_mac.m
+index a78c1a1..4aeacb4 100644
+--- a/dm/host/app_mac.m
++++ b/dm/host/app_mac.m
+@@ -17,7 +17,7 @@
+ #define T(k) (@(dm_ui(k)))
+ 
+ #ifndef APP_NAME
+-#define APP_NAME "D2R Mobile"   // 存档与日志目录名；旧接口版构建时另给（host/Makefile CFLAGS_M3），两个包不共用存档 | name of the save and log directory; given separately when building the older-API version (host/Makefile CFLAGS_M3), so the two packages do not share saves
++#define APP_NAME "D2R Plus"   // 存档与日志目录名；旧接口版构建时另给（host/Makefile CFLAGS_M3），两个包不共用存档 | name of the save and log directory; given separately when building the older-API version (host/Makefile CFLAGS_M3), so the two packages do not share saves
+ #endif
+ static NSString *const kRomfsKey = @"RomfsDir";
+ 
+@@ -89,6 +89,7 @@ static NSString *res_item(NSString *name) {
+     return nil;
+ }
+ static void upd_start(void);   // 更新检查（在文件后面） | update check (later in this file)
++#include "pc_backup.inc"
+ // main() 最前面调。是 App 形态就把环境与参数备好并返回 1；不是返回 0、什么都不动
+ // Called at the very start of main(). In App form it prepares the environment and arguments and returns 1; otherwise it returns 0 and touches nothing
+ int dm_app_bootstrap(int *argc, char ***argv) {
+@@ -102,6 +103,12 @@ int dm_app_bootstrap(int *argc, char ***argv) {
+         NSString *logd = [[NSSearchPathForDirectoriesInDomains(NSLibraryDirectory, NSUserDomainMask, YES).firstObject stringByAppendingPathComponent:@"Logs/" APP_NAME] copy];
+         NSString *save = [sup stringByAppendingPathComponent:@"save"], *temp = [sup stringByAppendingPathComponent:@"temp"];
+         for (NSString *d in @[sup, logd, save, temp]) [fm createDirectoryAtPath:d withIntermediateDirectories:YES attributes:nil error:nil];
++        if(!pc_backup(sup)){
++            NSAlert *alert=[NSAlert new];alert.messageText=@"存档自动备份失败";
++            alert.informativeText=@"请检查磁盘空间和存档目录权限。";
++            [alert addButtonWithTitle:@"退出"];[alert addButtonWithTitle:@"跳过本次备份"];
++            if([alert runModal]!=NSAlertSecondButtonReturn)exit(1);
++        }
+         g_sup = sup;
+         // 双击起没有终端：日志落文件，上一次的留一份
+         // A double-click start has no terminal: the log goes to a file, and the previous one is kept
+diff --git a/dm/host/diag.c b/dm/host/diag.c
+index 451509c..198ae0e 100644
+--- a/dm/host/diag.c
++++ b/dm/host/diag.c
+@@ -794,6 +794,10 @@ static void cube_diag_tick(uint64_t G, uint64_t player) {   // 合成请求后 2
+ // All three "who is the controlled player" sites go by it: the per-tick feature entry hud_tick, the state dump state_dump, the position check poschk. A corpse left in the player table after the character dies is also a player-type unit with "mode ≠ 0 and coordinates",
+ // so counting units present reports "living player + own corpse" as non-unique. That is a stale measuring criterion, not two players on the field
+ static uint32_t local_player_id(void) { uint32_t slot = 8, lid = 0xffffffffu; module_t *mm = main_mod(); if (mm && tk_rd((uint64_t)mm->base + DA(0x2d20e4c), &slot, 4) && slot < 8) tk_rd((uint64_t)mm->base + DA(0x2d60380) + 4 * slot, &lid, 4); return lid; }
++#ifdef PC_DESKTOP
++#include "pc_plus.h"
++#include "pc_tick.inc"
++#endif
+ static void hud_tick(uint64_t G) {        // 每拍：受控玩家等级 / 本级经验‰ / 腰带四列件数 / 回城次数 + 当前人数档 → g_hud（前端 dm_hud_get） | Every tick: controlled player's level / current-level experience ‰ / item counts of the four belt columns / town portal count + current /players setting → g_hud (front end dm_hud_get)
+     dm_hud_info h = {0};
+     uint64_t player = 0, inv = 0, u = 0, next = 0;
+@@ -844,6 +848,9 @@ static void hud_tick(uint64_t G) {        // 每拍：受控玩家等级 / 本
+           // 区域号（levels.txt 的 Id：1 = 罗格营地，2 = 鲜血荒地…）：路径 +0x20 → 所在房间 +0x18 → 区域房间 +0x90 → 区域 +0x1f8
+           // Area number (Id in levels.txt: 1 = Rogue Encampment, 2 = Blood Moor...): path +0x20 → current room +0x18 → area room +0x90 → area +0x1f8
+           if (pp && tk_rd(pp + 0x20, &r1, 8) && tk_rd(r1 + 0x18, &r2, 8) && tk_rd(r2 + 0x90, &lvl, 8) && tk_rd(lvl + 0x1f8, &no, 4) && no < 200) h.area = (int)no; }
++#ifdef PC_DESKTOP
++        if(mm && pm && stat_read(player,13,&xp))pc_tick(G,player,inv,(uint8_t*)mm->base,lv,&xp,h.dead);
++#endif
+         if (lv >= 99) h.exp_permille = 1000;
+         else if (lv >= 1) {
+             uint32_t lo = k_exp[lv - 1], hi = k_exp[lv];
+diff --git a/dm/host/dm_elysium.c b/dm/host/dm_elysium.c
+index b694992..22b3472 100644
+--- a/dm/host/dm_elysium.c
++++ b/dm/host/dm_elysium.c
+@@ -57,8 +57,19 @@
+ #include <string.h>
+ 
+ #define RATIO_REC 0x44
++#ifdef PC_DESKTOP
++#include "pc_plus.h"
++static int pc_u=5,pc_s=3,pc_r=5,pc_n=10;
++#define UNIQUE_MUL pc_u
++#define SET_MUL pc_s
++#define RUNE_MUL pc_r
++#define NODROP_DIV pc_n
++#else
+ #define UNIQUE_MUL 5
+ #define SET_MUL 3
++#define RUNE_MUL 5
++#define NODROP_DIV 10
++#endif
+ void uimsg_subscribe(void (*fn)(const char *cat, const char *act, const char *arg));
+ const char *dm_save_workdir(void);
+ 
+@@ -81,8 +92,6 @@ static uint64_t tables_sum(uint8_t *b) { uint64_t h = 0xcbf29ce484222325ull; for
+ 
+ #define TC_REC 0x50
+ #define TC_ENT 0x1c
+-#define RUNE_MUL 5
+-#define NODROP_DIV 10
+ typedef struct { uint64_t arr, n; uint8_t *recs; uint8_t **ents; } tc_snap;
+ static tc_snap g_tc[4];
+ static uint64_t tc_table(uint8_t *b, int ver, uint64_t *n) { uint64_t t = *(uint64_t *)(b + DA(0x2d64a18) + (uint64_t)ver * 16); if (!t) { *n = 0; return 0; } *n = *(uint64_t *)(t + 0xdb8); return *(uint64_t *)(t + 0xdb0); }
+@@ -142,7 +151,7 @@ static void tc_apply(uint8_t *b) {
+             if (*(int32_t *)(r + 0x18) < 0) continue;
+             int64_t wc[TC_MAXE], we[TC_MAXE], T = 0, w = 0; tc_weights(r, wc, we);
+             for (uint64_t k = 0; k < ne; k++) { T += we[k]; if ((e[k * TC_ENT + 0xc] & 4) && *(uint16_t *)(e + k * TC_ENT + 8) < n && rune[*(uint16_t *)(e + k * TC_ENT + 8)]) w += we[k]; }
+-            if (w <= 0) continue;
++            if (w <= 0 || RUNE_MUL==1) continue;
+             if (w < T) {
+                 for (uint64_t k = 0; k < ne; k++) { int isr = (e[k * TC_ENT + 0xc] & 4) && *(uint16_t *)(e + k * TC_ENT + 8) < n && rune[*(uint16_t *)(e + k * TC_ENT + 8)]; if (isr) we[k] *= RUNE_MUL; }
+                 tc_write(r, wc, we); fa[i] = T + (RUNE_MUL - 1) * w; fd[i] = T; nx5++; }
+@@ -233,7 +242,16 @@ void dm_elysium_pump(void) {
+     restore(b);   // 保险：上一局没还原也从原值起算 | Safety: start from the original values even if the previous run did not restore
+     const char *te = getenv("DM_TEST_ELYSIUM"); int on = list_has(LIST_ELY, name) || (te && !strcmp(te, name));   // 测试：DM_TEST_ELYSIUM=<角色名> 把这个角色当极乐世界角色（不写名单） | Test: DM_TEST_ELYSIUM=<character name> treats this character as an Elysium character (the list is not written)
+     if (on && list_has(LIST_TOPUP, name)) { strlcpy(g_topup_name, name, sizeof g_topup_name); atomic_store(&g_topup_done, 0); atomic_store(&g_topup, 1); }   // 这个角色还欠一次共享仓库补齐（新建的，或上次补完没来得及落盘） | This character still owes one shared stash top-up (newly created, or the last top-up did not get persisted in time)
+-    if (on) { apply(b); tc_apply(b); mon_apply(b); atomic_store(&g_active, 1); LOG("极乐世界：角色「%s」进局，暗金机会值 ÷%d、套装 ÷%d、符文 ×%d、不掉落 ÷%d、boss 永远首杀（品质比例表、宝藏表、怪物表已改，退局还原）", name, UNIQUE_MUL, SET_MUL, RUNE_MUL, NODROP_DIV); }
++#ifdef PC_DESKTOP
++    extern _Atomic int pc_loot;
++    int boss=on||pc_enabled(BOSS_DROP);
++    pc_u=on?5:pc_rate(UNIQUE_RATE);pc_s=on?3:pc_rate(SET_RATE);
++    pc_r=on?5:pc_rate(RUNE_RATE);pc_n=on?10:pc_rate(EMPTY_DIV);
++    if(atomic_load(&pc_loot))on=1;
++#else
++    int boss=1;
++#endif
++    if (on) { apply(b); tc_apply(b); if(boss)mon_apply(b); atomic_store(&g_active, 1); LOG("极乐世界：角色「%s」进局，暗金机会值 ÷%d、套装 ÷%d、符文 ×%d、不掉落 ÷%d、首杀规则 %d（品质比例表、宝藏表、怪物表已改，退局还原）", name, UNIQUE_MUL, SET_MUL, RUNE_MUL, NODROP_DIV,boss); }
+     else if (tables_sum(b) != g_orig_sum) LOG("【红】极乐世界：普通角色「%s」进局后品质比例表 / 宝藏表校验和与启动时不符", name);
+     else if (getenv("DM_ELYSIUM_LOG")) LOG("极乐世界：普通角色「%s」进局，品质比例表与宝藏表校验和与启动时相符", name);
+     if (getenv("DM_ELYSIUM_LOG")) dump(b, on ? "极乐" : "普通");
+diff --git a/dm/host/dm_pouch.c b/dm/host/dm_pouch.c
+index f64bec1..169083a 100644
+--- a/dm/host/dm_pouch.c
++++ b/dm/host/dm_pouch.c
+@@ -75,7 +75,12 @@ static int is_mat(uint64_t it) { static const char k[][4] = { "pk1", "pk2", "pk3
+     uint32_t c = ((uint32_t (*)(uint64_t))(B + DA(0x570260)))(it) & 0xffffff; for (unsigned i = 0; i < sizeof k / sizeof *k; i++) if (!memcmp(&c, k[i], 3)) return 1; return 0; }
+ static int is_charm(uint64_t it) { return ((int (*)(uint64_t, int))(B + DA(0x574bc0)))(it, T_CHARM); }
+ static uint32_t item_code(uint64_t it) { return ((uint32_t (*)(uint64_t))(B + DA(0x570260)))(it); }
++#ifdef PC_DESKTOP
++#include "pc_plus.h"
++#define AUTO_RUNE_MAX (pc_enabled(ALL_RUNES)?33:18)
++#else
+ #define AUTO_RUNE_MAX 18   // 自动捡的符文只到 18 号（19 号 Lem 起让玩家手动捡，有仪式感）；宝石全捡 | Auto-picked runes only go up to No. 18 (from No. 19 Lem on, the player picks them up manually, for a sense of ceremony); all gems are picked up
++#endif
+ static int auto_ok(uint64_t it) {   // 自动拾取挑哪些：宝石全要；符文按物品码 rNN 的号 | Which ones auto pickup takes: all gems; runes by the number in the item code rNN
+     if (!is_rune_gem(it)) return 0;
+     if (!((int (*)(uint64_t, int))(B + DA(0x574bc0)))(it, T_RUNE)) return 1;
+diff --git a/dm/host/dm_world.c b/dm/host/dm_world.c
+index 6541c18..d7c74a0 100644
+--- a/dm/host/dm_world.c
++++ b/dm/host/dm_world.c
+@@ -618,7 +618,14 @@ static void mx_add(int x, int y, int art) {
+     for (int i = 0; i < g_mx.n; i++) if (g_mx.art[i] == art && abs(g_mx.x[i] - x) < 25 && abs(g_mx.y[i] - y) < 25) return;
+     if (g_mx.n < MX_MAX) { g_mx.x[g_mx.n] = x; g_mx.y[g_mx.n] = y; g_mx.art[g_mx.n] = (uint16_t)art; g_mx.n++; }
+ }
++#ifdef PC_DESKTOP
++#include "pc_plus.h"
++#endif
+ static void w_map_mark_step(void) {
++    int reveal=0;
++#ifdef PC_DESKTOP
++    reveal=pc_enabled(FULL_MAP);
++#endif
+     // 开关：环境变量 DM_MAP_MARK（测试强制，0 关 / 其余开）优先，否则读自定义页 map_mark（运行中即时生效；关掉只是不再标新进的图，已标的迷雾不收回）
+     // Switch: the environment variable DM_MAP_MARK (forced for tests, 0 off / anything else on) takes priority, otherwise read map_mark from the custom page (takes effect immediately at run time; turning it off only stops marking newly entered maps, fog already marked is not taken back)
+     static int env = -2; static uint64_t lv_seen, lv_done, at; if (env == -2) { const char *e = getenv("DM_MAP_MARK"); env = e ? e[0] != '0' : -1; }
+@@ -638,8 +645,8 @@ static void w_map_mark_step(void) {
+     for (uint64_t r = *(uint64_t *)(lv + 0x10); r && total < 4096; r = *(uint64_t *)(r + 0x48), total++) { uint32_t fl = *(uint32_t *)(r + 0x50) >> 4 & 0xff; for (int i = 0; i < 8; i++) cnt[i] += fl >> i & 1; }
+     for (int i = 0; i < 8; i++) if (cnt[i] && cnt[i] <= 8) rare |= 0x10u << i;
+     total = 0;
+-    for (uint64_t r = *(uint64_t *)(lv + 0x10); r && total < 4096; r = *(uint64_t *)(r + 0x48), total++) { uint32_t fl = *(uint32_t *)(r + 0x50); int wp = (fl & 0x30000) != 0; if (!wp && !(fl & rare)) continue;
+-        ninit += !*(uint64_t *)(r + 0x58); ((void (*)(int, uint64_t))(b + DA(0x52dcc0)))(ver, r); uint64_t ar = *(uint64_t *)(r + 0x58); if (!ar || (!wp && !*(uint64_t *)(r + 0x78))) continue;
++    for (uint64_t r = *(uint64_t *)(lv + 0x10); r && total < 4096; r = *(uint64_t *)(r + 0x48), total++) { uint32_t fl = *(uint32_t *)(r + 0x50); int wp = (fl & 0x30000) != 0; if (!reveal && !wp && !(fl & rare)) continue;
++        ninit += !*(uint64_t *)(r + 0x58); ((void (*)(int, uint64_t))(b + DA(0x52dcc0)))(ver, r); uint64_t ar = *(uint64_t *)(r + 0x58); if (!ar || (!reveal && !wp && !*(uint64_t *)(r + 0x78))) continue;
+         ((void (*)(uint64_t))(uintptr_t)cb)(ar); if (wp) nwp++; else nex++;
+         int cx = *(int32_t *)(r + 0x60) * 5 + *(int32_t *)(r + 0x68) * 5 / 2, cy = *(int32_t *)(r + 0x64) * 5 + *(int32_t *)(r + 0x6c) * 5 / 2;
+         if (wp) mx_add(cx, cy, DM_MG_WP);
+@@ -1167,7 +1174,7 @@ void dm_world_pump(void) {   // 取手柄处每帧调 | Called every frame at th
+     w_mouse_cancel_pending();
+ #endif
+     { void dm_rift_client_pump(uint8_t *); DM_PROF(0, "w.rift_client", dm_rift_client_pump(wb())); }   // 秘境爬塔：认击杀（dm_rift.c） | rift tower climb: recognize kills (dm_rift.c)
+-    { int nd = atomic_load(&g_dm_dur_sync_n); uint8_t *b0 = nd ? wb() : NULL; if (b0) { atomic_store(&g_dm_dur_sync_n, 0); for (int i = 0; i < nd && i < 16; i++) { uint64_t c = w_find(4, g_dm_dur_sync[i][0]); if (c) ((void (*)(uint64_t, int, int, int))(b0 + DA(0x5bc1f0)))(c, 72, (int)g_dm_dur_sync[i][1], 0); } } }   // DM_TEST_DUR 的客户端一半（diag.c） | client half of DM_TEST_DUR (diag.c)
++    { int nd = atomic_load(&g_dm_dur_sync_n); uint8_t *b0 = nd ? wb() : NULL; if (b0) { for (int i = 0; i < nd && i < 16; i++) { uint64_t c = w_find(4, g_dm_dur_sync[i][0]); if (c) ((void (*)(uint64_t, int, int, int))(b0 + DA(0x5bc1f0)))(c, 72, (int)g_dm_dur_sync[i][1], 0); } atomic_store(&g_dm_dur_sync_n,0); } }   // DM_TEST_DUR 的客户端一半（diag.c） | client half of DM_TEST_DUR (diag.c)
+     DM_PROF(0, "w.test_seek", w_test_seek_step());
+     w_test_xy_step();
+     uint8_t *b = wb(); if (!b) return;
+diff --git a/dm/host/front_mac.m b/dm/host/front_mac.m
+index 650da64..22aff19 100644
+--- a/dm/host/front_mac.m
++++ b/dm/host/front_mac.m
+@@ -74,7 +74,11 @@ static void app_quit(const char *why) {
+     dm_host_shutdown(why);
+ }
+ static const char *ui(const char *k) { const char *dm_ui(const char *key); return dm_ui(k); }
+-static void show_keys(void) { NSAlert *a = [NSAlert new]; a.messageText = @(ui("dmAppKeysTitle")); a.informativeText = @(ui("dmAppKeysText")); [a addButtonWithTitle:@(ui("dmAppOK"))]; [a runModal]; }
++#include "dm_cursor.h"
++void dm_item_compare(int);
++_Atomic int pc_world_view;
++#include "pc_menu.inc"
++static void show_keys(void) { if(pc_active){pc_help();return;} NSAlert *a = [NSAlert new]; a.messageText = @(ui("dmAppKeysTitle")); a.informativeText = @(ui("dmAppKeysText")); [a addButtonWithTitle:@(ui("dmAppOK"))]; [a runModal]; }
+ // 帮助 → 分享日志…：把本次与上一次的日志（~/Library/Logs/D2R Mobile/host.log、host.prev.log）和一份版本信息打成一个压缩包，弹系统的存储面板让玩家选位置（缺省桌面），存好后在访达里选中它。
+ // 不上传、不发邮件；包里只有这三份文件——不放存档、不放 iCloud 目录里的任何东西。日志里的家目录前缀一律换成 ~（同 iOS 的分享日志 dm_sharelog.m scrub_home：不把用户名带出去）。
+ // to 非空 = 测试（DM_TEST_SHARELOG）：不弹面板，直接写到这个路径。返回 nil 成功，否则是失败原因
+@@ -131,6 +135,7 @@ double front_display_refresh(char *name, size_t n) {
+     pthread_mutex_lock(&g_scr_mu); double hz = g_scr_hz; if (name && n) snprintf(name, n, "%s", g_scr_name); pthread_mutex_unlock(&g_scr_mu); return hz;
+ }
+ @implementation DmWinCtl
++#include "pc_menu_actions.inc"
+ - (BOOL)windowShouldClose:(NSWindow *)w { (void)w; app_quit("关窗口"); return NO; }
+ - (void)windowDidResize:(NSNotification *)n { (void)n; layout_game(); }
+ - (void)windowDidChangeBackingProperties:(NSNotification *)n { (void)n; layout_game(); }
+@@ -171,14 +176,7 @@ static int key_bit(unsigned short code) {
+     }
+     return -1;
+ }
+-static void on_key(NSEvent *e, int down) {
+-    unsigned short c = e.keyCode;
+-    switch (c) { case 13: g_w = down; break; case 0: g_a = down; break; case 1: g_s = down; break; case 2: g_d = down; break; }
+-    int b = key_bit(c);
+-    if (down && (b >= 0 || c == 13 || c <= 2)) dm_padmode_request_glyph(DM_GLYPH_KBD);   // 按了游戏用的键：键位图标换成键盘键帽（鼠标移动 / 点击不算） | a key used by the game was pressed: switch the key icons to keyboard key caps (mouse moves / clicks do not count)
+-    if (b >= 0) g_btn = down ? (g_btn | 1ull << b) : (g_btn & ~(1ull << b));
+-    push();
+-}
++#include "pc_input.inc"
+ 
+ typedef struct { void (*fn)(void); } guest_arg;
+ static void *guest_tramp(void *p) {
+@@ -228,6 +226,7 @@ void front_run(void (*guest)(void)) {
+           NSMenu *(^add)(const char *) = ^NSMenu *(const char *t) { NSMenuItem *it = [NSMenuItem new]; [bar addItem:it]; NSMenu *m = [[NSMenu alloc] initWithTitle:@(t)]; it.submenu = m; return m; };
+           [[add("") addItemWithTitle:@(ui("dmAppQuit")) action:@selector(quit:) keyEquivalent:@"q"] setTarget:ctl];
+           NSMenuItem *fs = [add(ui("dmAppMenuView")) addItemWithTitle:@(ui("dmAppFullscreen")) action:@selector(toggleFullScreen:) keyEquivalent:@"f"]; fs.keyEquivalentModifierMask = NSEventModifierFlagControl | NSEventModifierFlagCommand;
++          pc_menus(bar,ctl);
+           { NSMenu *hm = add(ui("dmAppMenuHelp")); [[hm addItemWithTitle:@(ui("dmAppKeysTitle")) action:@selector(keys:) keyEquivalent:@""] setTarget:ctl]; [[hm addItemWithTitle:@(ui("dmAppShareLog")) action:@selector(share:) keyEquivalent:@""] setTarget:ctl]; }
+           NSApp.mainMenu = bar; }
+         { void dm_gamepad_start(void (*on_mode)(int pad)); dm_gamepad_start(NULL); }   // 手柄（与 iOS 壳共用 ios/Sources/dm_gamepad.m）：连上即用，与键盘并存 | Gamepad (ios/Sources/dm_gamepad.m, shared with the iOS shell): works as soon as it is connected, alongside the keyboard
+@@ -235,16 +234,37 @@ void front_run(void (*guest)(void)) {
+         screen_note();
+         [NSNotificationCenter.defaultCenter addObserverForName:NSApplicationDidChangeScreenParametersNotification object:nil queue:NSOperationQueue.mainQueue usingBlock:^(NSNotification *n) { (void)n; screen_note(); }];
+         [NSApp activateIgnoringOtherApps:YES];
++        [NSEvent addLocalMonitorForEventsMatchingMask:NSEventMaskFlagsChanged handler:^NSEvent *(NSEvent *e) {
++            if(e.window==win && g_live && pc_active)dm_item_compare((e.modifierFlags&NSEventModifierFlagOption)!=0);
++            return e;
++        }];
+         [NSEvent addLocalMonitorForEventsMatchingMask:NSEventMaskKeyDown | NSEventMaskKeyUp handler:^NSEvent *(NSEvent *e) {
+             if (e.window != win) return e;   // 只吃游戏窗口的键；软键盘输入框等其他窗口照常收字 | Only swallow keys for the game window; other windows such as the software keyboard input box receive typing as usual
+-            if (e.modifierFlags & NSEventModifierFlagCommand) return e;   // 带 ⌘ 的留给菜单（⌘Q、⌃⌘F） | Keys with ⌘ are left to the menu (⌘Q, ⌃⌘F)
++            if (e.modifierFlags & NSEventModifierFlagCommand) { if(e.type==NSEventTypeKeyUp)on_key(e,0);return e; }   // 带 ⌘ 的留给菜单（⌘Q、⌃⌘F） | Keys with ⌘ are left to the menu (⌘Q, ⌃⌘F)
+             if (!e.isARepeat) on_key(e, e.type == NSEventTypeKeyDown);
+             return nil;   // 吃掉，免得系统提示音 | Swallow it to avoid the system beep
+         }];
+         // 左键沿用单点触屏；Mac App 的无按键悬停只交坐标，复用同一套窗口 / 全屏换算，不合成点击。
+         // Left clicks reuse single-point touch; Mac App button-free hover only submits coordinates using the same window / full-screen conversion, without synthesizing clicks.
+-        [NSEvent addLocalMonitorForEventsMatchingMask:NSEventMaskLeftMouseDown | NSEventMaskLeftMouseDragged | NSEventMaskLeftMouseUp | NSEventMaskMouseMoved | NSEventMaskMouseExited handler:^NSEvent *(NSEvent *e) {
++        [NSEvent addLocalMonitorForEventsMatchingMask:NSEventMaskRightMouseDown | NSEventMaskRightMouseUp | NSEventMaskLeftMouseDown | NSEventMaskLeftMouseDragged | NSEventMaskLeftMouseUp | NSEventMaskMouseMoved | NSEventMaskMouseExited handler:^NSEvent *(NSEvent *e) {
+             if (e.window != win) return e;
++            BOOL right=e.type==NSEventTypeRightMouseDown;
++            if(right || e.type==NSEventTypeRightMouseUp){
++                if(!g_live)return e;
++                if(!right){pc_mouse&=~(uint64_t)DM_BTN_B;pc_publish();dm_touch_host_live(6,0,0);return nil;}
++                if(!pc_active || !dm_uiscreen_ingame()){ pc_mouse|=DM_BTN_B;pc_publish();return nil; }
++            }
++            BOOL transfer=(right || e.type==NSEventTypeLeftMouseDown) && g_live && pc_active &&
++                (e.modifierFlags & NSEventModifierFlagControl) && dm_uiscreen_ingame() && dm_ui_free_cursor();
++            if(transfer && !right)pc_shift_left=2;
++            if(!transfer && e.type==NSEventTypeLeftMouseDown && g_live && pc_active && (e.modifierFlags & NSEventModifierFlagShift) && dm_uiscreen_ingame() && !dm_ui_free_cursor()){
++                pc_shift_left=1;pc_mouse|=1ull<<43;pc_publish();return nil;
++            }
++            if(pc_shift_left && (e.type==NSEventTypeLeftMouseDragged || e.type==NSEventTypeLeftMouseUp)){
++                if(e.type==NSEventTypeLeftMouseUp){pc_shift_left=0;pc_mouse&=~(1ull<<43);pc_publish();}return nil;
++            }
++            right=right||transfer;
++            int rop=transfer?7:(e.modifierFlags & NSEventModifierFlagShift)?5:4;
+             BOOL hover = e.type == NSEventTypeMouseMoved || e.type == NSEventTypeMouseExited;
+             if (hover && getenv("DM_TEST_HOVER_LOG")) LOG("鼠标悬停输入：类型 %ld", (long)e.type);
+             if (hover && !g_live) return e;
+@@ -254,7 +274,7 @@ void front_run(void (*guest)(void)) {
+             if (hover && getenv("DM_TEST_HOVER_LOG")) LOG("鼠标悬停坐标：窗口 %.1f,%.1f 视图 %.1f,%.1f 画面 %.1f,%.1f %.1fx%.1f", e.locationInWindow.x, e.locationInWindow.y, p.x, p.y, gr.origin.x, gr.origin.y, gr.size.width, gr.size.height);
+             if (gr.size.width <= 0 || gr.size.height <= 0) return e;
+             float nx = (float)((p.x - gr.origin.x) / gr.size.width), ny = (float)(1.0 - (p.y - gr.origin.y) / gr.size.height);   // AppKit 视图原点在左下，触屏原点在左上 | The AppKit view origin is at bottom left, the touchscreen origin is at top left
+-            if (e.type == NSEventTypeLeftMouseDown && (nx < 0 || nx > 1 || ny < 0 || ny > 1)) return nil;   // 按在黑边上：不算点 | Pressed on the black bars: not a click
++            if ((right || e.type == NSEventTypeLeftMouseDown) && (nx < 0 || nx > 1 || ny < 0 || ny > 1)) return nil;   // 按在黑边上：不算点 | Pressed on the black bars: not a click
+             if (g_full && g_live) {   // 真全屏：状态机吃界面矩形里的归一化坐标（同 iOS 的游戏视图）。两步： | true full screen: the state machine takes normalised coordinates inside the interface rectangle (like the iOS game view). Two steps:
+                 // ① 先换到「实际显示的那块」：游戏当前分辨率（前端 16:9、局内整屏）按比例居中放进游戏画面，与上屏同一口径（nvn_mtl.m present_encode：比例差 1% 内铺满）；
+                 // ② 再换到界面矩形（局内贴底）。局内界面矩形外是 3D 世界，带符号交下去（点世界换回整屏，touch_mac.c）；不在局内时显示块外是黑边，不算点
+@@ -266,22 +286,25 @@ void front_run(void (*guest)(void)) {
+                 float vx = (float)((nx - cx) / cw), vy = (float)((ny - cy) / ch);
+                 double fy = 0, fh = 1; ui_rect_frac(&fy, &fh); float uy = fh > 0 ? (float)((vy - fy) / fh) : vy;
+                 if (e.type == NSEventTypeLeftMouseDown && !dm_uiscreen_ingame() && (vx < 0 || vx > 1 || uy < 0 || uy > 1)) return nil;
+-                dm_touch_host_live(hover ? 3 : e.type == NSEventTypeLeftMouseDown ? 0 : 1, vx, uy); return hover ? e : nil; }
++                dm_touch_host_live(right ? rop : hover ? 3 : e.type == NSEventTypeLeftMouseDown ? 0 : 1, vx, uy); return hover ? e : nil; }
+             if (hover) { dm_touch_host_live(3, nx, ny); return e; }
+             dm_touch t = {0, nx < 0 ? 0 : nx > 1 ? 1 : nx, ny < 0 ? 0 : ny > 1 ? 1 : ny};
+-            if (g_live) { dm_touch_host_live(e.type == NSEventTypeLeftMouseDown ? 0 : 1, t.x, t.y); return nil; }
++            if (g_live) { dm_touch_host_live(right ? rop : e.type == NSEventTypeLeftMouseDown ? 0 : 1, t.x, t.y); return nil; }
+             dm_touch_set(&t, 1); return nil;
+         }];
+-        // 右键 = 手柄 B（返回 / 关面板）；滚轮 = 右摇杆上下推 0.12 秒（滚列表）。只在 App 形态接（命令行宿主的测试不受影响）
+-        // Right click = gamepad B (back / close panel); wheel = push the right stick up or down for 0.12 s (scroll lists). Only wired in App form (tests of the command-line host are unaffected)
+         if (g_live) {
+-            [NSEvent addLocalMonitorForEventsMatchingMask:NSEventMaskRightMouseDown | NSEventMaskRightMouseUp handler:^NSEvent *(NSEvent *e) {
+-                if (e.window != win) return e;
+-                if (e.type == NSEventTypeRightMouseDown) g_btn |= DM_BTN_B; else g_btn &= ~(uint64_t)DM_BTN_B;
+-                push(); return nil;
+-            }];
+             [NSEvent addLocalMonitorForEventsMatchingMask:NSEventMaskScrollWheel handler:^NSEvent *(NSEvent *e) {
+                 if (e.window != win || e.scrollingDeltaY == 0) return e;
++                if(g_live && pc_active && pc_enabled(WHEEL_SLOT) && pc_world_view){
++                    static double last;
++                    if(e.timestamp-last>=0.12 && !e.momentumPhase){
++                        last=e.timestamp;
++                        pc_spell=(pc_spell+(e.scrollingDeltaY>0?5:1))%6;
++                        [NSUserDefaults.standardUserDefaults setInteger:pc_spell forKey:@"PCSpell"];
++                        pc_sync(pc_root);
++                    }
++                    return nil;
++                }
+                 static int gen; int my = ++gen; g_wheel = e.scrollingDeltaY > 0 ? 1 : -1; push();
+                 dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.12 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{ if (my == gen) { g_wheel = 0; push(); } });
+                 return nil;
+@@ -403,7 +426,7 @@ void front_run(void (*guest)(void)) {
+                   LOG("DM_TEST_COVER：盖上 %.1f 秒，游戏窗口%s是主窗口", dur, win.isKeyWindow ? "" : "不");
+                   dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(dur * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{ [c orderOut:nil]; LOG("DM_TEST_COVER：拿开"); });
+               }); }
+-        [nc addObserverForName:NSWindowDidResignKeyNotification object:win queue:nil usingBlock:^(NSNotification *n) { (void)n; if (!win.miniaturized) dm_focus_set(2); g_btn = 0; g_w = g_a = g_s = g_d = 0; push(); { void dm_gamepad_reset(void); dm_gamepad_reset(); } }];   // 失焦：键盘和手柄按着的键清掉（松开事件收不到） | Focus lost: clear the keys held on keyboard and gamepad (their release events will not arrive)
++        [nc addObserverForName:NSWindowDidResignKeyNotification object:win queue:nil usingBlock:^(NSNotification *n) { (void)n; if (!win.miniaturized) dm_focus_set(2); pc_reset(); { void dm_gamepad_reset(void); dm_gamepad_reset(); } }];   // 失焦：键盘和手柄按着的键清掉（松开事件收不到） | Focus lost: clear the keys held on keyboard and gamepad (their release events will not arrive)
+         [nc addObserverForName:NSWindowDidBecomeKeyNotification object:win queue:nil usingBlock:^(NSNotification *n) { (void)n; dm_focus_set(1); }];
+         [nc addObserverForName:NSWindowDidMiniaturizeNotification object:win queue:nil usingBlock:^(NSNotification *n) { (void)n; dm_focus_set(3); dm_audio_suspend(1); dm_gfx_suspend(1); }];
+         [nc addObserverForName:NSWindowDidDeminiaturizeNotification object:win queue:nil usingBlock:^(NSNotification *n) { (void)n; dm_gfx_suspend(0); dm_audio_suspend(0); dm_focus_set(2); }];
+diff --git a/dm/host/touch_mac.c b/dm/host/touch_mac.c
+index ad3f48e..2266ce3 100644
+--- a/dm/host/touch_mac.c
++++ b/dm/host/touch_mac.c
+@@ -1,6 +1,8 @@
+ #include "touch_mac.h"
+ #include "dm_input.h"
+ #include "dm_cursor.h"
++#include "pc_controls.h"
++#include "dm_cursor_item.h"
+ #include "dm_actions.h"
+ #include "dm_hud.h"
+ #include "../ios/Sources/dm_touch_controls.h"
+@@ -197,6 +199,10 @@ void dm_touch_host_game_start(uint64_t now) {
+     if (g_touch.enabled && !g_touch.prefix) { g_touch.started = 1; g_touch.based = 1; g_touch.loaded = 1; g_touch.tick_set = 1; g_touch.to_game_tick = touch_cur_tick() - START_BEATS; g_touch.start_tick = touch_cur_tick(); }
+ }
+ 
++static uint64_t pc_held_skill;
++void pc_transfer_pulse(dm_tc_state *,float,float);
++static void pc_transfer(float x,float y){pc_transfer_pulse(&g_touch.state,x,y);}
++#include "pc_click.inc"
+ void dm_touch_host_step(uint64_t now, uint64_t *buttons, int32_t *lx, int32_t *ly, int32_t *rx, int32_t *ry) {
+     if (!g_touch.ready) touch_init(now);
+     if (g_live_on) {   // Mac 键盘的回车与 Esc（front_mac.m 用两个游戏不认的高位送来）：按下那一刻按当前页定成哪个手柄键，按住期间不变 | Return and Esc on a Mac keyboard (sent by front_mac.m as two high bits the game does not recognise): decided as a gamepad key by the current page at the moment of pressing, unchanged while held
+@@ -209,13 +215,30 @@ void dm_touch_host_step(uint64_t now, uint64_t *buttons, int32_t *lx, int32_t *l
+         // Esc：返回（B）；局内没有面板开着、游戏也没停着时 = 开功能页（＋）——那时 B 是一格技能
+         // Esc: back (B); with no panel open in game and the game not stopped = open the function page (+) - B is a skill slot then
+         if (!(kb & (1ull << 41))) esc = 0; else if (!esc) esc = dm_uiscreen_ingame() && !g_touch.state.navigation_mode && !dm_game_paused() ? DM_BTN_PLUS : DM_BTN_B;
+-        *buttons |= ent | esc; }
++        *buttons &= ~(4095ull<<43);
++        extern _Atomic int pc_world_view;pc_world_view=dm_touch_host_world_active() && !dm_ui_free_cursor();
++        if((kb & (4095ull<<43)) && dm_touch_host_world_active() && !dm_ui_free_cursor()){
++            for(int i=0;i<12;i++)if(kb&(1ull<<(43+i)))*buttons|=pc_skill(i%6)|(i>=6?DM_BTN_ZL:0);
++        }
++        static uint64_t bag;
++        *buttons &= ~(1ull<<42);
++        if(!(kb&(1ull<<42)))bag=0;
++        else if(!bag && dm_uiscreen_ingame())bag=(g_touch.state.navigation_mode || dm_game_paused() || dm_ui_free_cursor())?DM_BTN_B:DM_BTN_PLUS;
++        *buttons |= bag | ent | esc; }
+     if (g_live_on) {   // 真鼠标：前端页直通界面点击；局内并进事件表（拍 = 此刻），与脚本事件同一段处理 | Real mouse: on front-end pages it goes straight to a UI click; in game it joins the event table (tick = now) and is handled in the same pass as script events
+         int dm_uiscreen_ingame(void); int in = dm_uiscreen_ingame(); static float px, py; unsigned h;
+         if (in && !g_live_based) { g_live_based = 1; g_live_tick0 = touch_cur_tick(); if (!g_touch.based) { g_touch.started = 1; g_touch.based = 1; g_touch.loaded = 1; g_touch.tick_set = 1; g_touch.start_tick = g_live_tick0; g_touch.to_game_tick = g_live_tick0; } }
+         if (!in) g_live_based = 0;
++        if(atomic_exchange(&pc_cancel,0)){
++            pc_held_skill=0; atomic_store(&g_live.head,atomic_load(&g_live.tail));
++        }
+         while ((h = atomic_load(&g_live.head)) != atomic_load(&g_live.tail)) {
+-            int op = g_live.q[h % 64].op; float nx = g_live.q[h % 64].nx, ny = g_live.q[h % 64].ny; if (op != 2) { px = nx; py = ny; }
++            int op = g_live.q[h % 64].op; float nx = g_live.q[h % 64].nx, ny = g_live.q[h % 64].ny; if(op>=4){
++                if(op==6){ if(pc_held_skill && in && !dm_game_paused() && !g_touch.state.navigation_mode)*buttons|=pc_held_skill;pc_held_skill=0; }
++                else if(pc_active && !g_lm.owned && g_touch.state.pointer_slot==DM_TC_NONE)pc_command(op,nx,ny,in,g_touch.state.navigation_mode);
++                atomic_store(&g_live.head,h+1);continue;
++            }
++            if (op != 2) { px = nx; py = ny; }
+             if (op == 0) memset(&g_lm, 0, sizeof g_lm);
+             if (g_lm.owned) {
+                 g_lm.x = px; g_lm.y = py;
+@@ -261,6 +284,8 @@ void dm_touch_host_step(uint64_t now, uint64_t *buttons, int32_t *lx, int32_t *l
+         // 面板、暂停或离局会取消这一笔世界手势，直到抬起都不交给界面。
+         // Walk as soon as the empty-ground answer arrives; while held, update the destination every 30 Hz tick instead of waiting 0.3 s to start and steering every 0.2 s.
+         // A panel, pause or leaving the game cancels this world gesture, and nothing is handed to the UI until release.
++        if(!in || g_touch.state.navigation_mode || dm_game_paused() || dm_ui_free_cursor() || !pc_active)pc_held_skill=0;
++        *buttons|=pc_held_skill;
+         { void dm_world_walk(float, float); int dm_world_tap_result(unsigned), dm_game_paused(void); uint32_t tk = touch_cur_tick();
+           dm_tc_set_joy_block(&g_touch.state, 1);
+           if (!in || g_touch.state.navigation_mode || dm_game_paused()) { g_lm.down = g_lm.repeat = 0; g_lm.tap_seq = 0; }
+diff --git a/dm/ios/Sources/dm_gamepad.m b/dm/ios/Sources/dm_gamepad.m
+index ab2055e..8282c82 100644
+--- a/dm/ios/Sources/dm_gamepad.m
++++ b/dm/ios/Sources/dm_gamepad.m
+@@ -23,6 +23,9 @@
+ #import <GameController/GameController.h>
+ #include "dm_input.h"
+ #include "dm_padmap.h"
++#if TARGET_OS_OSX
++#include "pc_controls.h"
++#endif
+ #include "hle.h"
+ 
+ static void (*g_on_mode)(int pad);
+@@ -94,13 +97,22 @@ static int is_ps(GCController *c) { NSString *k = c.productCategory; return [k i
+ static int glyph_of(GCController *c) { return is_xbox(c) ? DM_GLYPH_XBOX : is_ps(c) ? DM_GLYPH_PS : DM_GLYPH_PAD; }   // 这只手柄用哪套键帽
+ static void publish(GCController *c, GCExtendedGamepad *g) {
+     uint64_t b = 0; int xb = is_xbox(c);
++#if TARGET_OS_OSX
++    int mode=pc_pad;
++    if(mode!=PC_AUTO)b|=pc_face(mode,g.buttonA.pressed,g.buttonB.pressed,g.buttonX.pressed,g.buttonY.pressed);
++    else
++#endif
+     if (xb) b |= dm_padmap_face_xbox(g.buttonA.pressed, g.buttonB.pressed, g.buttonX.pressed, g.buttonY.pressed, 0);   // Xbox 手柄：按物理位置（dm_padmap.h） | Xbox controller: by physical position (dm_padmap.h)
+     else b |= dm_padmap_face(g.buttonA.pressed, g.buttonB.pressed, g.buttonX.pressed, g.buttonY.pressed);   // 其余：系统给哪个字母发哪个字母（dm_padmap.h） | Others: send whichever letter the system reports (dm_padmap.h)
+     if (g.leftShoulder.pressed) b |= DM_BTN_L; if (g.rightShoulder.pressed) b |= DM_BTN_R; if (g.leftTrigger.pressed) b |= DM_BTN_ZL; if (g.rightTrigger.pressed) b |= DM_BTN_ZR;
+     if (g.leftThumbstickButton.pressed) b |= DM_BTN_LS; if (g.rightThumbstickButton.pressed) b |= DM_BTN_RS;
+     if (g.buttonMenu.pressed) b |= DM_BTN_PLUS; if (g.buttonOptions.pressed) b |= DM_BTN_MINUS;
+     if (g.dpad.left.pressed) b |= DM_BTN_LEFT; if (g.dpad.up.pressed) b |= DM_BTN_UP; if (g.dpad.right.pressed) b |= DM_BTN_RIGHT; if (g.dpad.down.pressed) b |= DM_BTN_DOWN;
+-    put((__bridge const void *)c, b, axis(g.leftThumbstick.xAxis.value), axis(g.leftThumbstick.yAxis.value), axis(g.rightThumbstick.xAxis.value), axis(g.rightThumbstick.yAxis.value), glyph_of(c));
++    int icon=glyph_of(c);
++#if TARGET_OS_OSX
++    if(mode!=PC_AUTO)icon=mode==PC_NATIVE?DM_GLYPH_PAD:DM_GLYPH_XBOX;
++#endif
++    put((__bridge const void *)c, b, axis(g.leftThumbstick.xAxis.value), axis(g.leftThumbstick.yAxis.value), axis(g.rightThumbstick.xAxis.value), axis(g.rightThumbstick.yAxis.value), icon);
+ }
+ static void attach(GCController *c) {
+     GCExtendedGamepad *g = c.extendedGamepad; if (!g) { LOG("手柄：%s 不是扩展手柄，不接", c.vendorName.UTF8String ?: "?"); return; }
+diff --git a/dm/ios/Sources/dm_touch_controls.c b/dm/ios/Sources/dm_touch_controls.c
+index bd58a0f..c9a1661 100644
+--- a/dm/ios/Sources/dm_touch_controls.c
++++ b/dm/ios/Sources/dm_touch_controls.c
+@@ -286,6 +286,12 @@ static void pointer_pulse_btn(dm_tc_state *s, float x, float y, int kind, uint64
+         s->pointer_pending_button = button; s->pointer_pending_hold = hold_s;
+     }
+ }
++#ifdef PC_DESKTOP
++void pc_transfer_pulse(dm_tc_state *s,float x,float y){
++    if(!s->holding && !s->pulse_button && !s->pointer_pulse_pending && !s->stash_x_check_s)
++        pointer_pulse_btn(s,x,y,2,DM_BTN_Y,DM_TC_HOLD_USE_S);
++}
++#endif
+ static void pointer_pulse_start(dm_tc_state *s, float x, float y, int kind) { pointer_pulse_btn(s, x, y, kind, DM_BTN_A, 0); }
+ void dm_tc_pointer_release(dm_tc_state *s, int kind) { s->pointer_release_item = kind == 1 || kind == 3 || kind == 4 || kind == 8 ? kind : 0; }
+ void dm_tc_pointer_release_at(dm_tc_state *s, float x, float y) { s->pointer_release_item = 5; s->release_x = x; s->release_y = y; }
+diff --git a/dm/tools/mac_app.sh b/dm/tools/mac_app.sh
+index 6b54e4f..a2650ca 100755
+--- a/dm/tools/mac_app.sh
++++ b/dm/tools/mac_app.sh
+@@ -8,11 +8,28 @@
+ # 游戏资源缺省不进包（DM_MAC_ROMFS_COPY=1 可带自己的资源）：第一次启动请玩家选资源文件夹（host/app_mac.m）。签名缺省用本地临时签名；要 iCloud 同步用 DM_MAC_ICLOUD=1（见下）。
+ set -eu
+ HERE=$(cd "$(dirname "$0")" && pwd); DM=$HERE/..; ROOT=${DM_ROOT:-$HOME/dm-work}
+-OUT=${1:-$ROOT/out/macapp}; KIND=${DM_MAC_PRODUCT:-touch}; BID=${DM_MAC_BUNDLE_ID:-org.d2rmobile.mac}
++# Local Plus build defaults. Keep explicit output paths and packaging overrides available.
++LOCAL_ROOT="$(cd "$HERE/../../.." && pwd)/d2r-work"
++if [ -d "$LOCAL_ROOT/out/macapp" ] && [ "${DM_ROOT:-$LOCAL_ROOT}" = "$LOCAL_ROOT" ]; then
++  export DM_ROOT="$LOCAL_ROOT"
++  ROOT="$DM_ROOT"
++  if [ "${1:-$ROOT/out/macapp}" = "$ROOT/out/macapp" ]; then
++    export MACOS_MIN=${MACOS_MIN:-27.3}
++    DM_MAC_VERSION=${DM_MAC_VERSION:-2.1}
++    DM_MAC_LINK=${DM_MAC_LINK:-0}
++    if [ "$DM_MAC_LINK" = 0 ]; then
++      DM_MAC_ROMFS_COPY=${DM_MAC_ROMFS_COPY:-1}
++      if [ -d "$ROOT/out/macapp/romfs_overlay.local" ]; then
++        DM_MAC_OVERLAY=${DM_MAC_OVERLAY:-$ROOT/out/macapp/romfs_overlay.local}
++      fi
++    fi
++  fi
++fi
++OUT=${1:-$ROOT/out/macapp}; KIND=${DM_MAC_PRODUCT:-touch}; BID=${DM_MAC_BUNDLE_ID:-org.d2rmobile.plus}
+ P=$(bash "$HERE/product.sh" path "$KIND"); [ -f "$P/main.patched.bin" ] || { echo "🔴 没有产物 ${P}（先跑 product.sh build）"; exit 2; }
+ # DM_MAC_M3=1：旧接口版（图形后端不用 Metal 4，最低系统 host/Makefile 的 MACOS_MIN_M3）。包名、显示名、包标识都带 M3，能和正式包并存；存档与日志目录也是另一个
+ # DM_MAC_M3=1: older-API build (the graphics backend does not use Metal 4; minimum system is MACOS_MIN_M3 in host/Makefile). Package name, display name and bundle identifier all carry M3 so it can coexist with the regular package; the save and log directory is a separate one as well
+-M3=${DM_MAC_M3:-}; NAME="D2R Mobile${M3:+ M3}"; [ -z "$M3" ] || BID=${DM_MAC_BUNDLE_ID:-org.d2rmobile.mac.m3}
++M3=${DM_MAC_M3:-}; NAME="D2R Plus${M3:+ M3}"; [ -z "$M3" ] || BID=${DM_MAC_BUNDLE_ID:-org.d2rmobile.mac.m3}
+ # DM_MAC_ICLOUD=1：用付费开发者的 provisioning profile（带 iCloud 能力的 Mac profile）签名，出的 App 能 iCloud 同步存档。
+ # 把 profile 放进签名目录（缺省 ~/dm-work/mac-sign，DM_MAC_SIGN_DIR 可换）即可：团队、包标识、entitlements、证书全从 profile 里读，
+ # 签名身份按内嵌证书的 SHA-1 指纹在钥匙串精确匹配；包标识决定 iCloud 容器（iOS 包的 profile = 与手机同步，自定标识 = 两台 Mac 互同步）。
+diff --git a/dm/host/pc_backup.inc b/dm/host/pc_backup.inc
+new file mode 100644
+index 0000000..aa0d085
+--- /dev/null
++++ b/dm/host/pc_backup.inc
+@@ -0,0 +1,20 @@
++static BOOL pc_backup(NSString *support) {
++    NSFileManager *fm=NSFileManager.defaultManager;
++    NSString *src=[support stringByAppendingPathComponent:@"save"];
++    NSArray *contents=[fm contentsOfDirectoryAtPath:src error:nil];
++    if(!contents)return NO;
++    if(!contents.count)return YES;
++    NSString *root=[support stringByAppendingPathComponent:@"Backups"];
++    if(![fm createDirectoryAtPath:root withIntermediateDirectories:YES attributes:nil error:nil])return NO;
++    NSString *name=[NSString stringWithFormat:@"Auto-%013lld-%@",(long long)(NSDate.date.timeIntervalSince1970*1000),NSUUID.UUID.UUIDString];
++    NSString *tmp=[root stringByAppendingPathComponent:[@"." stringByAppendingString:name]];
++    if(![fm copyItemAtPath:src toPath:tmp error:nil] ||
++       ![fm moveItemAtPath:tmp toPath:[root stringByAppendingPathComponent:name] error:nil])return NO;
++    NSArray *files=[[fm contentsOfDirectoryAtPath:root error:nil] sortedArrayUsingSelector:@selector(compare:)];
++    NSInteger count=0;
++    for(NSString *f in files.reverseObjectEnumerator){
++        if(f.length!=55 || ![f hasPrefix:@"Auto-"] || ![[NSUUID alloc] initWithUUIDString:[f substringFromIndex:19]])continue;
++        if(++count>20)[fm removeItemAtPath:[root stringByAppendingPathComponent:f] error:nil];
++    }
++    return YES;
++}
+diff --git a/dm/host/pc_click.inc b/dm/host/pc_click.inc
+new file mode 100644
+index 0000000..c85bb78
+--- /dev/null
++++ b/dm/host/pc_click.inc
+@@ -0,0 +1,50 @@
++// Called only on the game thread. Never run an inventory action on a vendor or on a stale cursor.
++static void pc_command(int op,float x,float y,int in,int nav) {
++    int ps=dm_ui_panel_state();
++    if(!in || (ps & (DM_PS_TEXT|DM_PS_DEAD|DM_PS_IMBUE)) || dm_hud_held() || dm_held_pending())return;
++    if(op>=10 && op<18) {
++        if(nav || dm_game_paused())return;
++        if(op<14)dm_belt_use(op-10,0);else dm_belt_use_merc(op-14,0);
++        return;
++    }
++    if(op==20){
++        if((ps&DM_PS_BANK) && !(ps&DM_PS_VENDOR) && !dm_ui_unstable()){
++            void dm_pouch_on_uimsg(const char*,const char*,const char*);
++            dm_pouch_on_uimsg("PanelManager","ClosePanel","TouchPadStore");
++        }
++        return;
++    }
++    if(op==18 || op==19) {
++        if(!dm_ui_free_cursor() || (ps & (DM_PS_VENDOR|DM_PS_VAULT)) || dm_ui_unstable())return;
++        if(op==18)dm_inv_sort(0);else dm_belt_fill();
++        return;
++    }
++    if(dm_ui_unstable() || x<0 || x>1 || y<0 || y>1)return;
++    int kind=dm_ui_item_at_now(x,y);
++    int action=pc_right_action(in,kind,nav||dm_game_paused()||dm_ui_free_cursor(),dm_item_targeting());
++    if(op==7 && (action!=PC_ITEM || !(ps&(DM_PS_BANK|DM_PS_CUBE)) || (ps&DM_PS_VAULT)))return;
++    if(action==PC_CAST) {
++        pc_held_skill=pc_skill(pc_spell);
++        return;
++    }
++    if(action==PC_BACK) {dm_ui_key_pulse(DM_BTN_B,4);return;}
++    if(action!=PC_ITEM || (ps&DM_PS_VENDOR) || !dm_ui_mouse_hover_now(x,y))return;
++    dm_cursor_item_info ci={0};
++    if(!dm_cursor_item(&ci) || !ci.id || ci.container<DM_ITEM_AT_INVENTORY || ci.container>DM_ITEM_AT_CUBE)return;
++    if(op==7){
++        if(ci.stack>0)dm_stash_take_id(ci.id,1);
++        else if(strcmp(ci.code,"box") && (ci.container==DM_ITEM_AT_INVENTORY ||
++            (ci.container==DM_ITEM_AT_STASH && (ps&DM_PS_BANK)) ||
++            (ci.container==DM_ITEM_AT_CUBE && (ps&DM_PS_CUBE))))pc_transfer(x,y);
++    } else if(op==5){
++        if(ci.container==DM_ITEM_AT_INVENTORY && ci.beltable && ci.belt_room)dm_belt_put(ci.id);
++    } else if(ci.unid) {
++        if(pc_identify)dm_item_identify_free(ci.id);
++    } else if(kind==8) {
++        if(ci.stack>0)dm_stash_take_id(ci.id,1);
++    } else if((ps&DM_PS_VAULT) && ci.container==DM_ITEM_AT_INVENTORY) {
++        void dm_vault_request_deposit(uint32_t);dm_vault_request_deposit(ci.id);
++    } else if(ci.container==DM_ITEM_AT_EQUIP)dm_item_unequip(ci.id);
++    else if(ci.equippable)dm_item_equip(ci.id);
++    else if(ci.potion||ci.book||ci.scroll||!strcmp(ci.code,"box"))dm_item_use(ci.id);
++}
+diff --git a/dm/host/pc_controls.h b/dm/host/pc_controls.h
+new file mode 100644
+index 0000000..c0b3052
+--- /dev/null
++++ b/dm/host/pc_controls.h
+@@ -0,0 +1,25 @@
++#pragma once
++#include <stdatomic.h>
++#include "dm_input.h"
++#include "dm_padmap.h"
++enum { PC_AUTO, PC_XBOX, PC_SWITCH, PC_NATIVE };
++enum { PC_NORMAL, PC_ITEM, PC_BACK, PC_CAST, PC_IGNORE };
++extern _Atomic int pc_active, pc_pad, pc_loot, pc_identify, pc_spell;
++extern _Atomic unsigned pc_cancel;
++static inline int pc_right_action(int world,int kind,int panel,int blocked) {
++    if (blocked) return PC_IGNORE;
++    if (kind==1 || kind==8) return PC_ITEM;
++    if (kind==7 || kind==10 || kind==6) return PC_IGNORE;
++    return world && !panel && kind==3 ? PC_CAST : PC_BACK;
++}
++static inline uint64_t pc_face(int mode,int a,int b,int x,int y) {
++    return mode==PC_NATIVE ? dm_padmap_face(a,b,x,y) : dm_padmap_face_xbox(a,b,x,y,mode==PC_SWITCH);
++}
++static inline uint64_t pc_skill(int idx) {
++    const uint64_t k[]={DM_BTN_A,DM_BTN_B,DM_BTN_Y,DM_BTN_X,DM_BTN_R,DM_BTN_ZR};
++    return idx>=0 && idx<6 ? k[idx] : DM_BTN_X;
++}
++static inline int pc_belt(int c) { return c>=18 && c<=21 ? c-18 : -1; }
++static inline int pc_function(int c) {
++    switch(c){case 122:return 0;case 120:return 1;case 99:return 2;case 118:return 3;case 96:return 4;case 97:return 5;case 98:return 6;case 100:return 7;case 101:return 8;case 109:return 9;case 103:return 10;case 111:return 11;default:return -1;}
++}
+diff --git a/dm/host/pc_input.inc b/dm/host/pc_input.inc
+new file mode 100644
+index 0000000..3a1a497
+--- /dev/null
++++ b/dm/host/pc_input.inc
+@@ -0,0 +1,31 @@
++// AppKit owns physical presses. Keep aliases independent until the last key is released.
++static uint64_t pc_keys[128],pc_mouse;
++static int pc_shift_left;
++static void pc_publish(void){
++    g_btn=pc_mouse;
++    for(int i=0;i<128;i++)g_btn |= pc_keys[i];
++    push();
++}
++static void pc_reset(void){
++    dm_item_compare(0); memset(pc_keys,0,sizeof pc_keys); pc_mouse=0; pc_shift_left=0;
++    g_w=g_a=g_s=g_d=g_wheel=0; atomic_fetch_add(&pc_cancel,1); pc_publish();
++}
++static void on_key(NSEvent *e, int down) {
++    unsigned c=e.keyCode;
++    if(c>=128)return;
++    switch(c){case 13:g_w=down;break;case 0:g_a=down;break;case 1:g_s=down;break;case 2:g_d=down;break;}
++    if(!down){pc_keys[c]=0;pc_publish();return;}
++    int b=key_bit(c);
++    uint64_t mask=b>=0 ? 1ull<<b : 0;
++    if(g_live && pc_active && dm_uiscreen_ingame()){
++        int col=pc_belt(c), fn=pc_function(c);
++        if(col>=0) dm_touch_host_live(10+col+((e.modifierFlags&NSEventModifierFlagShift)?4:0),0,0);
++        if(fn>=0) mask=1ull<<(43+fn);
++        if(c==34 || c==11) mask=1ull<<42;
++        if(c==31) mask=DM_BTN_Y;
++        if(c==35)dm_touch_host_live(20,0,0);
++        if(c==17 || c==9) dm_touch_host_live(c==17?18:19,0,0);
++    }
++    if(mask || c==13 || c<=2 || pc_belt(c)>=0)dm_padmode_request_glyph(DM_GLYPH_KBD);
++    pc_keys[c]=mask;pc_publish();
++}
+diff --git a/dm/host/pc_menu.inc b/dm/host/pc_menu.inc
+new file mode 100644
+index 0000000..30a8f85
+--- /dev/null
++++ b/dm/host/pc_menu.inc
+@@ -0,0 +1,60 @@
++#include "pc_controls.h"
++#include "dm_hud.h"
++_Atomic int pc_active=1, pc_pad, pc_loot, pc_identify, pc_spell=3;
++_Atomic unsigned pc_cancel;
++#include "pc_plus_menu.inc"
++static void pc_reset(void);
++@interface NSObject (PCMenuTarget)
++- (void)pcAction:(NSMenuItem *)sender;
++@end
++static void pc_help(void) {
++    NSAlert *a=[NSAlert new];
++    a.messageText=@"暗黑 II · Mac 操作";
++    a.informativeText=@"左键移动、攻击和交互，按住连续操作。右键施放菜单选中的技能槽，目标由游戏手柄逻辑选择。Shift + 左键使用主技能。\n\nI 或 B 打开功能面板，Q / E 翻页，Esc 返回。原来的 I 技能改用 O。数字 1–4 喝药，Shift + 数字给佣兵。F1–F6 施放技能，按住 Z 使用第二组，F7–F12 直接施放第二组。按住 Option 对比装备，战斗滚轮切换右键技能。\n\n背包右键使用、穿脱，Shift + 右键把药放进腰带。Ctrl + 左键在仓库或魔盒两侧转移，等动作完成再点下一件。面板打开时按 T 整理背包，按 V 补腰带，开仓后按 P 一键存放。商店右键不交易。\n\n八爪鱼 4 在 Switch 模式下可选「下方确认 · Switch 模式」。用「离线辅助」设置难度和额外掉落。关闭 PC 键鼠可恢复原键位。";
++    [a addButtonWithTitle:@"知道了"]; [a runModal];
++}
++static void pc_sync(NSMenu *menu) {
++    for(NSMenuItem *i in menu.itemArray) {
++        if(i.submenu) pc_sync(i.submenu);
++        if(i.action!=@selector(pcAction:))continue;
++        NSInteger t=i.tag;
++        if(t>=100&&t<100+N_FLAGS)i.state=pc_enabled((int)t-100);
++        if(t>=200&&t<200+20*N_RATES)i.state=(pc_rate((int)(t-200)/20)==(t-200)%20);
++        if(t==1)i.state=pc_active;
++        if(t==2)i.state=pc_loot;
++        if(t==3)i.state=pc_identify;
++        if(t>=10&&t<14)i.state=(t-10==pc_pad);
++        if(t>=20&&t<26)i.state=(t-20==pc_spell);
++    }
++}
++static void pc_add(NSMenu *menu,id target,NSString *name,NSInteger tag) {
++    NSMenuItem *it=[menu addItemWithTitle:name action:@selector(pcAction:) keyEquivalent:@""];
++    it.tag=tag; it.target=target;
++}
++static NSMenu *pc_sub(NSMenu *m,NSString *name) {
++    NSMenuItem *i=[m addItemWithTitle:name action:nil keyEquivalent:@""];
++    i.submenu=[[NSMenu alloc] initWithTitle:name]; return i.submenu;
++}
++static void pc_menus(NSMenu *bar,id ctl) {
++    NSUserDefaults *d=NSUserDefaults.standardUserDefaults;
++    [d registerDefaults:@{@"PCEnabled":@YES,@"PCSpell":@3}];
++    pc_root=bar;pc_load_plus();
++    pc_active=[d boolForKey:@"PCEnabled"];pc_pad=(int)[d integerForKey:@"PCPad"];
++    pc_spell=(int)[d integerForKey:@"PCSpell"];if(pc_spell<0||pc_spell>5)pc_spell=3;
++    NSMenu *m=pc_sub(bar,@"操作");
++    pc_add(m,ctl,@"PC 键鼠",1);
++    NSMenu *s=pc_sub(m,@"战斗右键");
++    int t=20;
++    for(NSString *n in @[@"主技能 · J",@"技能 · K",@"技能 · O",@"技能 · U",@"技能 · E",@"技能 · C"])pc_add(s,ctl,n,t++);
++    NSMenu *p=pc_sub(m,@"手柄布局"); t=10;
++    for(NSString *n in @[@"自动识别",@"下方确认 · Xbox 模式",@"下方确认 · Switch 模式",@"原始字母映射"])pc_add(p,ctl,n,t++);
++    [m addItem:NSMenuItem.separatorItem];pc_add(m,ctl,@"查看键鼠和手柄说明…",4);
++    NSMenu *h=pc_sub(bar,@"离线辅助");
++    #include "pc_plus_items.inc"
++    pc_add(h,ctl,@"额外掉落 · 下次进局生效",2);
++    pc_add(h,ctl,@"右键免费鉴定",3);
++    NSMenu *difficulty=pc_sub(h,@"模拟人数 · 进局后选择");
++    for(int n=1;n<=8;n++)pc_add(difficulty,ctl,[NSString stringWithFormat:@"%d 人",n],30+n);
++    [h addItem:NSMenuItem.separatorItem];pc_add(h,ctl,@"仓库与加成说明…",5);
++    pc_sync(bar);
++}
+diff --git a/dm/host/pc_menu_actions.inc b/dm/host/pc_menu_actions.inc
+new file mode 100644
+index 0000000..6f6a73e
+--- /dev/null
++++ b/dm/host/pc_menu_actions.inc
+@@ -0,0 +1,32 @@
++- (void)pcAction:(NSMenuItem *)sender {
++    NSInteger t=sender.tag;
++    NSUserDefaults *d=NSUserDefaults.standardUserDefaults;
++    if(t==1) { pc_reset(); pc_active=!pc_active; [d setBool:pc_active forKey:@"PCEnabled"]; }
++    if(t==2) pc_loot=!pc_loot;
++    if(t==3) pc_identify=!pc_identify;
++    if(t==4) pc_help();
++    if(t==5) {
++        NSAlert *a=[NSAlert new]; a.messageText=@"离线仓库与辅助";
++        a.informativeText=@"储藏箱有 14 列，个人和共享各 5 页。打开编年史仓库可存放已鉴定的暗金与套装。珍宝匣收纳符文、宝石和材料。自动喝药、自动拾取、地图标记请在游戏自定义页设置。\n\n额外掉落采用菜单中的倍率，极乐角色始终沿用极乐规则，开启后退回选角再进局。普通角色不会被改为极乐角色。关闭后下一局恢复角色原有规则。\n\n右键免费鉴定只鉴定未鉴定物品，下一次右键才穿戴。辅助设置自动保存，金手指每次启动关闭，已获得的物品和鉴定结果随进度保存。模拟人数越高，怪物也越强。";
++        [a addButtonWithTitle:@"知道了"]; [a runModal];
++    }
++    if(t>=10 && t<14) {
++        void dm_gamepad_reset(void); dm_gamepad_reset();
++        pc_pad=(int)t-10; [d setInteger:pc_pad forKey:@"PCPad"];
++    }
++    if(t>=20 && t<26) {pc_spell=(int)t-20; [d setInteger:pc_spell forKey:@"PCSpell"];}
++    if(t>=31 && t<=38) {
++        if(dm_uiscreen_ingame()) dm_hud_request_players((int)t-30);
++        else NSBeep();
++    }
++    if(t>=50&&t<=52)pc_profile((int)t-50);
++    if(t>=100&&t<100+N_FLAGS)atomic_fetch_xor(&pc_flags,1u<<(t-100));
++    if(t>=200&&t<200+20*N_RATES)pc_rates[(t-200)/20]=(int)(t-200)%20;
++    if(t==60)atomic_fetch_and(&pc_flags,(1u<<HP_REFILL)-1);
++    if(t==61){
++        NSAlert *a=[NSAlert new];a.messageText=@"仅用于离线角色";
++        a.informativeText=@"金手指启动时关闭，补满生命不能防止秒杀。点数不足时补到 10 技能点和 50 属性点。金币、点数、修理、掉落与经验会写入存档。启动时备份非空存档，保留最近 20 份。\n\n本级经验加成最多到升级前 1 点，升级由正常游戏触发。保护本级经验不保护金币。地图全开需要启用游戏内地图标记。";
++        [a runModal];
++    }
++    pc_save_plus();pc_sync(pc_root);
++}
+diff --git a/dm/host/pc_plus.h b/dm/host/pc_plus.h
+new file mode 100644
+index 0000000..5b6f77c
+--- /dev/null
++++ b/dm/host/pc_plus.h
+@@ -0,0 +1,28 @@
++#pragma once
++#include <stdint.h>
++#include <stdatomic.h>
++enum { ALL_RUNES, FULL_MAP, XP_GUARD, BOSS_DROP, WHEEL_SLOT, HP_REFILL, MP_REFILL,
++       STAMINA_REFILL, MERC_REFILL, REPAIR, GOLD_REFILL, POINTS_REFILL, N_FLAGS };
++enum { XP_RATE, UNIQUE_RATE, SET_RATE, RUNE_RATE, EMPTY_DIV, N_RATES };
++extern _Atomic unsigned pc_flags;
++extern _Atomic int pc_rates[N_RATES];
++static inline int pc_enabled(int n){return (pc_flags >> n)&1u;}
++static inline int pc_valid(int i,int n){
++    return n==1||n==2||n==3||n==5||(n==10 && (i==XP_RATE||i==EMPTY_DIV));
++}
++static inline int pc_rate(int i){int n=pc_rates[i];return pc_valid(i,n)?n:1;}
++static inline unsigned pc_preset(int p){
++    return (1u<<WHEEL_SLOT) | (p ? (1u<<ALL_RUNES)|(1u<<FULL_MAP)|(1u<<XP_GUARD):0)
++         | (p==2 ? (1u<<BOSS_DROP):0);
++}
++static inline int pc_default_rate(int p,int i){
++    const int defaults[][N_RATES]={{1,1,1,1,1},{2,2,2,2,2},{5,5,3,5,10}};
++    return defaults[p][i];
++}
++// Leave level transitions and skill grants to the game's normal XP award.
++static inline uint32_t pc_xp(uint32_t prev,uint32_t now,uint32_t lo,uint32_t hi,int mult,int guard){
++    if(prev<lo||prev>=hi||now<lo||now>=hi)return now;
++    if(now<prev)return guard?prev:now;
++    uint64_t x=now+(uint64_t)(now-prev)*(mult-1);
++    return x>=hi?hi-1:(uint32_t)x;
++}
+diff --git a/dm/host/pc_plus_items.inc b/dm/host/pc_plus_items.inc
+new file mode 100644
+index 0000000..a0ef565
+--- /dev/null
++++ b/dm/host/pc_plus_items.inc
+@@ -0,0 +1,19 @@
++    NSMenu *profiles=pc_sub(h,@"套用预设 · 重置辅助选项");
++    int tag=50;
++    for(NSString *name in @[@"轻量 · 原掉落",@"舒适养老 · 默认",@"爽刷 · 高掉落"])pc_add(profiles,ctl,name,tag++);
++    NSMenu *qol=pc_sub(h,@"探索与养成");
++    NSMenu *cheat=pc_sub(bar,@"金手指");
++    tag=100;
++    for(NSString *name in @[@"自动捡取至 33 号符文",@"揭示整张地图 · 下个区域",@"保护本级经验 · 实验",@"首领首杀掉落 · 下局",@"战斗滚轮切换右键技能",@"持续补满生命",@"持续补满法力",@"持续补满耐力",@"持续补满佣兵生命",@"自动修理身上装备",@"补满随身金币",@"补充未用技能点与属性点"]){
++        pc_add(tag<100+HP_REFILL?qol:cheat,ctl,name,tag);tag++;
++    }
++    pc_add(cheat,ctl,@"关闭全部金手指",60);
++    [cheat addItem:NSMenuItem.separatorItem];
++    pc_add(cheat,ctl,@"使用说明与限制…",61);
++    NSMenu *drops=pc_sub(h,@"掉落参数 · 下局生效");
++    int k=0;
++    for(NSString *title in @[@"本级经验倍率 · 实验",@"暗金",@"套装",@"符文权重",@"空掉落权重除数"]){
++        NSMenu *s=pc_sub(k?drops:qol,title);
++        for(int v=1;v<=10;v++)if(pc_valid(k,v))pc_add(s,ctl,[NSString stringWithFormat:@"%d 倍",v],200+k*20+v);
++        k++;
++    }
+diff --git a/dm/host/pc_plus_menu.inc b/dm/host/pc_plus_menu.inc
+new file mode 100644
+index 0000000..2af573a
+--- /dev/null
++++ b/dm/host/pc_plus_menu.inc
+@@ -0,0 +1,27 @@
++#include "pc_plus.h"
++_Atomic unsigned pc_flags;
++_Atomic int pc_rates[N_RATES];
++static NSMenu *pc_root;
++static void pc_profile(int p){
++    pc_flags=pc_preset(p);
++    for(int i=0;i<N_RATES;i++)pc_rates[i]=pc_default_rate(p,i);
++    pc_loot=p!=0;pc_identify=p!=0;
++}
++static void pc_save_plus(void){
++    NSUserDefaults *d=NSUserDefaults.standardUserDefaults;
++    [d setInteger:pc_flags&((1u<<HP_REFILL)-1) forKey:@"PlusFlags"];
++    for(int i=0;i<N_RATES;i++)[d setInteger:pc_rate(i) forKey:[NSString stringWithFormat:@"Rate%d",i]];
++    [d setBool:pc_loot forKey:@"PlusLoot"];
++    [d setBool:pc_identify forKey:@"PlusID"];
++}
++static void pc_load_plus(void){
++    NSUserDefaults *d=NSUserDefaults.standardUserDefaults;
++    pc_profile(1);
++    if(![d objectForKey:@"PlusFlags"])return;
++    pc_flags=[d integerForKey:@"PlusFlags"]&((1u<<HP_REFILL)-1);
++    for(int i=0;i<N_RATES;i++){
++        int v=(int)[d integerForKey:[NSString stringWithFormat:@"Rate%d",i]];
++        if(pc_valid(i,v))pc_rates[i]=v;
++    }
++    pc_loot=[d boolForKey:@"PlusLoot"];pc_identify=[d boolForKey:@"PlusID"];
++}
+diff --git a/dm/host/pc_tick.inc b/dm/host/pc_tick.inc
+new file mode 100644
+index 0000000..cb3da43
+--- /dev/null
++++ b/dm/host/pc_tick.inc
+@@ -0,0 +1,47 @@
++// Called only by hud_tick with the local server player and a validated inventory.
++static void pc_tick(uint64_t game,uint64_t player,uint64_t inventory,uint8_t *base,
++                    uint32_t level,uint32_t *xp,int dead) {
++    static uint64_t prevGame,prevPlayer;
++    static uint32_t prevTick,prevLevel,prevXP;
++    uint32_t tick=0;
++    if(!base || !level || level>99 || !tk_rd(game+0x170,&tick,4))return;
++    int (*get)(uint64_t,int,int)=(void *)(base+DA(0x5b9290));
++    void (*put)(uint64_t,int,int,int)=(void *)(base+DA(0x5bc1f0));
++    if(game==prevGame && player==prevPlayer && tick>=prevTick && tick-prevTick<100 &&
++       prevLevel==level && level<99 && tick>30 && (uint32_t)get(player,13,0)==*xp){
++        uint32_t target=pc_xp(prevXP,*xp,k_exp[level-1],k_exp[level],pc_rate(XP_RATE),pc_enabled(XP_GUARD));
++        if(target!=*xp){
++            put(player,13,(int)target,0);
++            *xp=(uint32_t)get(player,13,0);
++        }
++    }
++    prevGame=game;prevPlayer=player;prevLevel=level;prevTick=tick;prevXP=*xp;
++    if(dead || tick<30 || !(pc_flags>>HP_REFILL) || get(player,6,0)<=0)return;
++    for(int i=0;i<4;i++)if(pc_enabled(HP_REFILL+i)){
++        uint64_t unit=i==3 ? ((uint64_t (*)(uint64_t,uint64_t,int,int))(base+DA(0x6c3130)))(game,player,7,0) : player;
++        if(!unit)continue;
++        int stat=i==3?6:6+2*i;
++        int current=get(unit,stat,0),max=get(unit,stat+1,0);
++        if(current>=0 && (stat!=6||current>0) && current<max)put(unit,stat,max,0);
++    }
++    if(tick%25)return;
++    if(pc_enabled(GOLD_REFILL) && get(player,14,0)<(int)level*10000)put(player,14,(int)level*10000,0);
++    if(pc_enabled(POINTS_REFILL)){
++        if(get(player,4,0)<50)put(player,4,50,0);
++        if(get(player,5,0)<10)put(player,5,10,0);
++    }
++    if(pc_enabled(REPAIR)){
++        extern _Atomic int g_dm_dur_sync_n;
++        extern uint32_t g_dm_dur_sync[16][2];
++        uint64_t u=0,next=0;state_item it;int n=0;
++        if(atomic_load(&g_dm_dur_sync_n)||!tk_rd(inventory+0x10,&u,8))return;
++        for(int i=0;u && i<1024 && n<16 && state_read_item(u,&it,0,&next);i++,u=next){
++            if(it.mode!=1)continue;
++            int mx=get(u,73,0),dur=get(u,72,0);
++            if(mx<=0||dur>=mx||dur<0)continue;
++            put(u,72,mx,0);
++            g_dm_dur_sync[n][0]=it.id;g_dm_dur_sync[n++][1]=mx;
++        }
++        atomic_store(&g_dm_dur_sync_n,n);
++    }
++}
+diff --git a/dm/host/tests/t_pc_backup.m b/dm/host/tests/t_pc_backup.m
+new file mode 100644
+index 0000000..b605fce
+--- /dev/null
++++ b/dm/host/tests/t_pc_backup.m
+@@ -0,0 +1,26 @@
++#import <Foundation/Foundation.h>
++#include <assert.h>
++#include <unistd.h>
++#include "../pc_backup.inc"
++int main(void){@autoreleasepool{
++    NSString *root=[NSTemporaryDirectory() stringByAppendingPathComponent:NSUUID.UUID.UUIDString];
++    NSFileManager *fm=NSFileManager.defaultManager;
++    NSString *src=[root stringByAppendingPathComponent:@"save"];
++    NSString *back=[root stringByAppendingPathComponent:@"Backups"];
++    assert([fm createDirectoryAtPath:src withIntermediateDirectories:YES attributes:nil error:nil]);
++    assert(pc_backup(root)&&![fm fileExistsAtPath:back]);
++    assert([fm createDirectoryAtPath:[back stringByAppendingPathComponent:@"manual"] withIntermediateDirectories:YES attributes:nil error:nil]);
++    for(int i=0;i<24;i++){
++        assert(([[NSString stringWithFormat:@"%d",i] writeToFile:[src stringByAppendingPathComponent:@"sample"] atomically:YES encoding:NSUTF8StringEncoding error:nil]));
++        assert(pc_backup(root));usleep(2000);
++    }
++    NSArray *list=[[fm contentsOfDirectoryAtPath:back error:nil] sortedArrayUsingSelector:@selector(compare:)];
++    assert(list.count==21&&[list containsObject:@"manual"]);
++    int count=0;
++    for(NSString *name in list)if([name hasPrefix:@"Auto-"]){
++        NSString *path=[[back stringByAppendingPathComponent:name] stringByAppendingPathComponent:@"sample"];
++        assert([[NSString stringWithContentsOfFile:path encoding:NSUTF8StringEncoding error:nil] intValue]==4+count++);
++    }
++    assert(count==20);assert([fm removeItemAtPath:root error:nil]);
++    puts("backup rotation passed");
++}}
+diff --git a/dm/host/tests/t_pc_controls.c b/dm/host/tests/t_pc_controls.c
+new file mode 100644
+index 0000000..67823fe
+--- /dev/null
++++ b/dm/host/tests/t_pc_controls.c
+@@ -0,0 +1,66 @@
++#include <assert.h>
++#include <stdio.h>
++#include <string.h>
++#include "../pc_controls.h"
++#include "../dm_cursor.h"
++#include "../dm_cursor_item.h"
++_Atomic int pc_identify,pc_spell=3;
++static uint64_t pc_held_skill;
++static int panel,kind,held,hover=1,result;
++static dm_cursor_item_info item={.id=123,.container=DM_ITEM_AT_INVENTORY};
++int dm_ui_panel_state(void){return panel;}
++int dm_ui_item_at_now(float x,float y){return kind;}
++int dm_ui_mouse_hover_now(float x,float y){return hover;}
++int dm_ui_free_cursor(void){return kind==1;}
++int dm_ui_unstable(void){return 0;}
++int dm_cursor_item(dm_cursor_item_info *out){*out=item;return 1;}
++void dm_ui_key_pulse(uint64_t b,int f){assert(b==DM_BTN_B);result=1;}
++#define dm_hud_held() held
++#define dm_held_pending() 0
++#define dm_game_paused() 0
++#define dm_item_targeting() 0
++#define dm_item_equip(id) (result=2)
++#define dm_item_unequip(id) (result=3)
++#define dm_item_identify_free(id) (result=4)
++#define dm_item_use(id) (result=5)
++#define dm_belt_put(id) (result=6)
++#define dm_inv_sort(x) (result=7)
++#define dm_belt_fill() (result=8)
++#define dm_stash_take_id(id,n) (result=9)
++#define dm_belt_use(i,x) (result=10+i)
++#define dm_belt_use_merc(i,x) (result=14+i)
++void dm_pouch_on_uimsg(const char*a,const char*b,const char*c){result=20;}
++void dm_vault_request_deposit(uint32_t id){result=21;}
++static void pc_transfer(float x,float y){result=22;}
++#include "../pc_click.inc"
++static int run(int op){result=0;pc_command(op,.5,.5,1,kind!=3);return result;}
++int main(void){
++    assert(pc_face(PC_SWITCH,0,1,0,0)==DM_BTN_A);
++    assert(pc_face(PC_SWITCH,1,0,0,0)==DM_BTN_B);
++    assert(pc_face(PC_XBOX,1,0,0,0)==DM_BTN_A);
++    assert(pc_face(PC_XBOX,0,0,1,0)==DM_BTN_Y);
++    assert(pc_face(PC_NATIVE,0,0,1,0)==DM_BTN_X);
++    int f[]={122,120,99,118,96,97,98,100,101,109,103,111};
++    for(int i=0;i<12;i++)assert(pc_function(f[i])==i);
++    for(int i=0;i<4;i++)assert(pc_belt(i+18)==i);
++    assert(pc_right_action(1,3,1,0)==PC_BACK);
++    assert(pc_right_action(1,3,0,1)==PC_IGNORE);
++    kind=3;assert(run(4)==0 && pc_held_skill==DM_BTN_X);
++    for(int i=10;i<18;i++)assert(run(i)==i);
++    kind=1;item.equippable=1;
++    panel=DM_PS_VENDOR;assert(!run(4)&&!run(18)&&!run(19));
++    panel=0;held=1;assert(!run(4));held=0;hover=0;assert(!run(4));hover=1;
++    item.unid=1;assert(!run(4));pc_identify=1;assert(run(4)==4);
++    item.unid=0;assert(run(4)==2);
++    item.container=DM_ITEM_AT_EQUIP;assert(run(4)==3);
++    item.container=DM_ITEM_AT_INVENTORY;item.equippable=0;item.potion=item.beltable=1;
++    assert(run(4)==5 && !run(5));item.belt_room=1;assert(run(5)==6);
++    assert(run(18)==7 && run(19)==8 && !run(20));
++    panel=DM_PS_BANK;assert(run(20)==20);
++    assert(run(7)==22);panel=DM_PS_CUBE;assert(run(7)==22);
++    panel=DM_PS_VENDOR;assert(!run(7));panel=DM_PS_BANK|DM_PS_VAULT;assert(!run(7));
++    panel=0;assert(!run(7));panel=DM_PS_BANK;
++    kind=8;item.stack=2;assert(run(4)==9);
++    kind=7;assert(!run(4));kind=6;assert(!run(4));kind=10;assert(!run(4));
++    puts("PC control tests passed");
++}
+diff --git a/dm/host/tests/t_pc_plus.c b/dm/host/tests/t_pc_plus.c
+new file mode 100644
+index 0000000..f9b8607
+--- /dev/null
++++ b/dm/host/tests/t_pc_plus.c
+@@ -0,0 +1,52 @@
++#include <assert.h>
++#include <stdio.h>
++#include <string.h>
++#include "../pc_plus.h"
++#include "../dm_hud_exp.h"
++_Atomic unsigned pc_flags;
++_Atomic int pc_rates[N_RATES],g_dm_dur_sync_n;
++uint32_t g_dm_dur_sync[16][2];
++typedef struct {unsigned id,mode;} state_item;
++static int stats[4][128];
++static uint32_t frame=100;
++static int tk_rd(uint64_t a,void *p,int n){
++    if(n==4)memcpy(p,&frame,4);else memcpy(p,&(uint64_t){3},8);
++    return 1;
++}
++static int state_read_item(uint64_t u,state_item *it,int ord,uint64_t *next){
++    it->mode=1;it->id=777;*next=0;return 1;
++}
++static int readStat(uint64_t u,int n,int layer){return stats[u][n];}
++static void setStat(uint64_t u,int n,int v,int layer){stats[u][n]=v;}
++static uint64_t findMerc(uint64_t g,uint64_t p,int n,int layer){return 2;}
++#define DA(offset) ((uintptr_t)((offset)==0x5b9290?(void*)readStat:(offset)==0x5bc1f0?(void*)setStat:(void*)findMerc)-(uintptr_t)base)
++#include "../pc_tick.inc"
++static unsigned step(int val,int dead){
++    unsigned xp=val;stats[1][13]=val;
++    pc_tick(1,1,4,(void*)1,2,&xp,dead);frame++;
++    assert((unsigned)stats[1][13]==xp);return xp;
++}
++int main(void){
++    for(int p=0;p<3;p++){
++        assert(!(pc_preset(p)>>HP_REFILL));
++        for(int i=0;i<N_RATES;i++)assert(pc_valid(i,pc_default_rate(p,i)));
++    }
++    pc_flags=pc_preset(1);
++    pc_rates[XP_RATE]=pc_default_rate(1,XP_RATE);
++    assert(pc_rate(XP_RATE)==2&&pc_enabled(FULL_MAP)&&pc_enabled(ALL_RUNES));
++    assert(step(500,0)==500&&step(550,0)==600&&step(600,0)==600);
++    assert(step(540,1)==600&&step(1200,0)==1499&&step(1500,0)==1500);
++    assert(pc_xp(3000000000u,3100000000u,2900000000u,3400000000u,10,0)==3399999999u);
++    assert(pc_xp(500,300,0,600,3,0)==300);
++    frame=50;assert(step(700,0)==700);
++    stats[1][6]=5;stats[1][7]=500;stats[1][9]=400;stats[1][11]=300;
++    stats[2][6]=1;stats[2][7]=900;stats[3][73]=62;
++    pc_flags=(1u<<N_FLAGS)-1;
++    frame=75;step(700,1);assert(stats[1][6]==5&&stats[1][14]==0);
++    frame=100;step(700,0);
++    assert(stats[1][6]==500&&stats[1][8]==400&&stats[1][10]==300&&stats[2][6]==900);
++    assert(stats[1][4]==50&&stats[1][5]==10&&stats[1][14]==20000);
++    assert(stats[3][72]==62&&g_dm_dur_sync_n==1&&g_dm_dur_sync[0][0]==777);
++    stats[2][6]=0;step(700,0);assert(stats[2][6]==0);
++    puts("preset, XP, refill and repair tests passed");
++}

@@ -1,0 +1,154 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>蕾娜斯 · 英灵手册</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101b25;color:#ecf1ef;font:15px/1.75 -apple-system,"PingFang SC",sans-serif}main,header{max-width:800px;margin:auto;padding:18px 22px}header{padding-top:28px}small,summary,b,a{color:#e9c68e}small{letter-spacing:2px}h1,h2{font-family:"Songti SC",serif;margin:4px 0 9px}h1{font-size:29px}h2{font-size:22px}p{margin:8px 0;color:#c3d5de}input,button{color:inherit;font:inherit;border:1px solid #476173;background:#182b39;padding:6px 11px;border-radius:7px}button,summary,label{cursor:pointer}button:hover,button.on{color:#12202a;background:#e9c68e}nav{position:sticky;top:0;background:#101b25fa;padding:10px 0;border-bottom:1px solid #365064;z-index:1}nav>div{display:flex;gap:6px;overflow:auto;padding:3px 0}nav button{white-space:nowrap}input[type=search]{width:100%;margin-bottom:6px}main{padding-top:0}section{padding:20px 0;border-bottom:1px solid #365064}details{background:#182b39;padding:10px 14px;border-radius:8px;margin-top:10px}label{display:block;padding:7px 0}input[type=checkbox]{accent-color:#e9c68e;margin:0 10px 0 0;width:16px;height:16px}label:has(:checked){color:#88bdae}footer{margin-top:26px;font-size:13px;color:#99b1bf}a{margin-right:10px}progress{width:100%;accent-color:#8cd9c5}#stats{color:#91decb;font-size:14px}
+
+figure{margin:14px 0;background:#122431;border-radius:10px;padding:10px}figcaption,.alias{color:#90c8ce;font-size:13px}svg{display:block;width:100%;max-height:230px}nav>div{flex-wrap:wrap}nav button{padding:3px 8px;font-size:14px}.way{border-left:3px solid #e6bf82;background:#26323a;color:#f9d6a0;padding:10px 14px}.fields{display:flex;gap:14px;flex-wrap:wrap}select{font:inherit;padding:4px;color:#162834;background:#d7ebe9}.arrows{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.past{opacity:.45}section a{font-size:13px;display:inline-block;margin-top:6px}section h2{line-height:1.4}.dungeon{border-top:1px solid #213343}a{text-underline-offset:4px}header{padding-bottom:0}header p{font-size:13px}#pages{padding-bottom:20px}
+[hidden]{display:none!important}.gallery{padding:10px 0}.gallery h3{margin:5px 0 0;line-height:1.5}.gallery a{margin-top:3px}.gallery figure{padding:0;background:transparent;margin:16px 0 22px}.gallery figcaption{font-size:15px;color:#d2e4ef;margin:0 0 8px}.photo{display:block;padding:0;border:0;width:100%;overflow:hidden;cursor:zoom-in;background:#071017}.photo img{display:block;width:100%;max-height:65vh;object-fit:contain}.viewer{width:min(95vw,1150px);max-width:95vw;max-height:95vh;padding:12px;background:#10202d;color:white;border:1px solid #597786;border-radius:10px}.viewer::backdrop{background:#000c}.viewer button{margin:0 5px 8px 0}.scrollpic{overflow:auto;max-height:66vh}.scrollpic img{width:100%;display:block;cursor:zoom-in}.viewer p{font-size:14px}.gallery img{image-rendering:auto}figure{scroll-margin-top:158px}.photo img{max-height:48vh}.viewer{padding:10px;max-height:96vh;overflow:auto}.viewer>div:first-child{display:flex;flex-wrap:wrap;gap:4px}.viewer button{font-size:14px;margin:0 0 6px;padding:4px 9px}.scrollpic{height:60vh;max-height:none;background:#070f16;display:flex}.scrollpic img{flex:none;margin:auto;width:auto;max-width:100%;max-height:100%;object-fit:contain}.viewer p{margin:8px 0;line-height:1.55}.dungeon .original{display:block;padding:9px 12px;border:1px solid #547984;border-radius:8px;margin:8px 0 14px;background:#162e39;text-decoration:none;color:#b4e2ec}.dungeon .original:hover{border-color:#97dce8}nav{background:#101b25}#tabs{max-height:105px}h2{overflow-wrap:anywhere}
+</style>
+<header><small>VALKYRIE PROFILE　/　PS · 天幻 1.04</small><h1>蕾娜斯 · 英灵手册</h1><div id="stats"></div><progress max="8" value="0"></progress><p>想收齐红莲宝珠，开局选 Hard。只想看 A 结局，也可以选 Normal。攻略44 张原图已内置，点图可放大。★ 编号对应青珠地图。</p></header>
+<main><nav><input type="search" placeholder="搜地点、人物或难题，如「换盘」「封印」" aria-label="搜索攻略"><div id="tabs"></div></nav><div id="pages"></div>
+<footer>原图由 RetroAchievements 和 キユコブ 提供，原文与图片版权归各自权利人。按 ⌘F 搜索手册 · 搜索会匹配折叠内容，点击标题查看答案。勾选与当前页保存在本机，换浏览器或应用后独立记录。<br><a href="https://www.seiju.info/vp/chart/chart3.html">最终战路线图文</a><a href="https://www.seiju.info/vp/chart/seraphic.html">红莲迷宫四层图文</a><a href="https://shrines.rpgclassics.com/psx/valkyrie/walkthruindex.shtml">英文 PS 版分区攻略</a><br>资料核对（联网打开）<br>
+<a href="https://www.ffsky.com/article/bc0_a5760.aspx">天幻流程</a><a href="https://www.ffsky.com/article/bc0_a12237.aspx">补丁说明</a><a href="https://www.ffsky.com/article/bc5739_a8237.aspx">里世界战术</a><a href="https://gamefaqs.gamespot.com/boards/931113-valkyrie-profile-lenneth/54128364">封印值讨论</a><br>译名可能不同。版本 0.4 · 迷宫攻略，尚未用汉化双碟实测。</footer></main>
+<script>
+// Chapter, matching anchor on 青珠, Chinese and Japanese names, route, hints, diagram key.
+const atlas=[
+['入门','101','阿尔托利亚山岳遗迹','アルトリア山岳遺跡','先拿宝物探测 → 晶石反弹 → 乘船看头顶','别急着离开序章。装备宝物探测（Treasure Search）再沿地图搜遗漏。船上方的箱子有陷阱，先抱走放到空旷处，留出后退距离。','高台怎么跳','朝墙上同一点连射两次晶石。跳到结晶旁再射第三次，借碎裂的反作用力弹向对岸。若只碎不飞，调整到身体与晶石等高再射。','jump'],
+['第1章','103','佐尔德地下墓地','ゾルデ地下墓地','找石像 → 击碎 → 推同室墓碑 → 检查四处','找地面法阵，砍掉上面的守卫。按住交互键把同一房间的碑推到阵心，看到事件经验再离开。门不开先查哪个阵还空着。','后排一直施法怎么办','给蕾娜斯换短弓，开场集火后排法师，最后处理前排。捡到 Avoid 先别学掉，可留作变换 Guts 的材料。','grave'],
+['第1章','102','凶祸之森','凶禍の森','普通难度支线 → 清点战利品 → 回城查遗物','Hard 没有这个地点。招募完成后再到角色生前的住处找遗物，不必反复精神集中。','三处遗物速查','亚琉哲对应阿尔托利亚的屠龙剑，贝里纳斯对应拉森的书签，拉乌利对应克雷尔蒙菲兰的项链。'],
+['第2章','1h1','萨雷尔诺实验场遗迹','サレルノ実験場跡 · Salerno Academy','红香 → 红藤用酸 → 黄香 → 蓝香 → 蓝藤用酸 → 黄香 → 红香','按青珠地图看星号。★1 染红，★2 拿酸，★3 趁藤缩回时用酸。★4 取黄，★5 查遗体换蓝。绕左后门到 ★6 补酸，在 ★7 固定蓝藤。','换了香气后，回程又被堵住','★8 换黄后，借两处用过酸的通道经 ★9 到 ★10 换红。酸效有限，少绕房间。若红藤恢复，重新做对应的用酸步骤。★11 爬藤走上层，喷泉会冲掉香气。离开前确认第一颗红莲宝珠。','vine'],
+['第2章','104','龙宫洞窟','竜宮洞窟 · Dragoncastle','普通难度 → 确认屠龙武器 → 首领房','Hard 玩家找不到这里属于正常情况。准备打小龙前先存一格。','打龙怎么省回复品','把屠龙剑留到首领前再换上，避免路上因耐久损耗错过特攻。'],
+['第2章','105','奈尔索夫湿地','ネルソフ湿地帯 · Nethov','查水下 → 留圣属性 → 战后保留树精之皮','水面以下也有宝箱。面对尸龙时，让法师先试圣属性法术，再决定是否消耗圣属性晶石。','树精之皮有什么用','留到第四章拿到配列变换宝珠后再变换，可制成避免遇敌的装备。需要主动砍场景小怪时记得先卸下。'],
+['第3章','1h2','机关屋 · 旋转房','ローム丘陵のカラクリ屋敷','↓ → → → ↑ ← ← ↑ ↑ → → ↓ ↓ → →','从入口按当前屏幕的方向操作，不要用刚才的房间朝向推断下一步。中途迷路就回到起点，点下方方向键逐步记录。','走完要不要返回找箱子','旋转区域内没有箱子。离开前准备解除异常状态的物品，再挑战奇美拉。','turn'],
+['第3章','106','戈拉教团总部','ゴーラ教団本部 · Gorhla','普通难度 → 右侧深处 → 七组战斗 → 返回钟房','刚进入看不到敌人是剧情安排。先往右走到底触发第一场强制战，再回头搜索其他房间。','为什么首领没出现','打完七组敌人应听到钟声，返回大钟所在区域。若没听到就查走过的空房。'],
+['第3章','107','奇岩洞窟','奇岩洞窟 · Oddrock Caves','观察冷冻射线 → 放结晶 → 冻住石柱 → 挥剑','先看光线最后要打中的位置，从柱子往回推反射点。第二组需要多次反射，光只打到墙时先改最后一块，别把整套全拆掉。','宝物怎么选','黄金鸡能在后续章节产金蛋，用于提升属性。想要长期收益就保留。','beam'],
+['第4章','110','布拉姆斯城','ブラムス城 · Brahms','进门前存档 → 找不死王 → 暂不交战','城内限时约四分钟。想看 A 线先保事件，不要在第一趟挨个试墙。','计时结束漏箱怎么办','城堡可以再进。优先找独角兽之角，后续可用于上级变换。'],
+['第4章','108','黑梦塔','黒夢塔 · Black Dream Tower','普通难度 → 留意自爆 → 首领先打法师','地图复杂，建议在分岔口确认自己最后进的是哪一扇门。遇到漂浮光球先处理，别等它自爆。','前排挡住了法师','用弓手和魔法师直取后排，法师倒下后再集中处理龙牙兵。'],
+['第4章','109','萨卡斯侵蚀洞','サッカス侵食洞','断叶上浮 → 晶石打铁球 → 找魔法师','站在叶子上往下砍，利用断叶上浮升到高处。水门的球需要远程晶石击落。','首领没有出现','返回魔法师处再交谈一次，别只清怪。'],
+['第4章','1h3','暗黑塔塞鲁瓦','暗黒塔ゼルヴァ · Xervah','心脏 → 合拢墙 → 三柱 → 心脏','进塔前准备防石化。砍心脏会启动机关。墙壁快速夹合时先在墙上造晶石，踩上去持续向右走。三根柱子处连续跳。','末尾什么不能交出去','确认红莲宝珠和苏生秘法书都已入手。苏生秘法书也译复活之秘法书，是 Hard 路线制作上级配列变换宝珠的重要材料。'],
+['第4章','111','雷扎德之塔','レザード・ヴァレスの塔 · Lezard Valeth','EV2 → EV3 → 分岔 ★5 → 两颗水晶 → 两座传送阵','开局随洛莲塔进塔。搭第二号、第三号升降机，中途清点 ②～⑧ 箱。★5 先往右砍亮 ★6，折返向左沿 K 门走，点亮 ★7。','为什么传送阵尽头没有首领','★8 是宝物支线，搜完 ⑩～⑬ 确认配列变换宝珠在身。折返走 M 门找 ★9，做好战前存档再传送。Hard 可将苏生秘法书变换为奥利哈钢，再变换成上级宝珠。','tower'],
+['第5章','201','阿克戴恩遗迹','アークダインの遺跡','晶石上高台 → 记住首领房 → 第七章回访','Hard 玩家把首领房记下来，后续还有招募用途。','第七章回来做什么','回到原首领房挑战莉瑟莉亚（Lyseria），胜利后可以招募。'],
+['第5章','2h1','炎之城塞','炎の城塞 · Citadel of Flame','火雨 → 开关 → 折返第二片火雨 → 斜坡房','带冰属性攻击。开关改变的是已经走过的岔路，开完往回走。没有落脚点时利用第三发晶石的反弹。','红莲宝珠就在多斜坡房','从房间中央上层往下落，途中向左壁打晶石。由右侧台阶重新上去，借留下的晶石向左跨。先拿箱子再由中间向深处走。','slope'],
+['第6章','202','亡失都市迪潘','亡失都市ディパン · Dipan','两场连战 → 城底回到过去 → 民居二楼 → 王室书架 → 返回现在','两次首领战之间别把回复资源花光。回到过去出城，等事件后问附近民居二楼的妇人，再查王室书架，进密室拿王冠。','现在的密室在哪','回到现在后找城内存档点。朝左边的彩绘玻璃挥剑，隐藏通路就在玻璃后面。'],
+['第6章','2h2','水中神殿','水中神殿 · Sunken Shrine','★1 拉石板 → ★2 降到底 → ★3 注水 → ★4 砍两下 → ★5 排水','把调节器左侧拉低三档。注水是从两侧向外拉，排水则向内推。在 ★5 重新注水，回 ★4 再砍两下。','后半段浮力开关与逃生','★6 和 ★9 让晶石碎片浮起顶开关。★7 和 ★11 把光反射向机关。★8 提前带碎片，放开立刻踩上。★10 连跳，抢在出口关闭前浮出。','water'],
+['第7章','203','精灵之森','精霊の森 · Forest of Spirits','左侧接任务 → 收集四件 → 交还精灵 → 出去再进','南边找露水，枯萎就切换场景。东北打蜘蛛取银丝，中央打巨猿取烛台，西北打鸡蛇取羽毛。','西南为什么进不去','先把四件材料交还并修好炎咒之珠，再离开迷宫重新进入。隐藏箱子多，戴上宝物探测。','forest'],
+['第7章','2h3','古代坟墓阿蒙提','古代墳墓アメンティ · Tombs of Amenti','蓝宝石 → 破下颚 → 红宝石 → 躲面具 → 双宝石归位','★2、★6 取走宝石后，在原台座放一片晶石碎片来维持压力。雕像下颚砍两次再滑铲。遇带刺方块可挥剑短暂停住。','面具追击和收尾','★8 后碰到面具会被传走，可试穿避敌装备。首领房放置红、蓝两颗。它们是机关钥匙，另有两颗红莲宝珠要分别拿。','swap'],
+['第8章','204','奉龙殿','奉竜殿 · Palace of the Dragon','查壁画 → 对石像 → 数字门 → 守卫','按地图星号依次查塔 XVI、命运之轮 X、死神 XIII。男性石像参照月区方向。继续查皇帝 IV、战车 VII。','数字门的例外','按编号从小到大，愚者 0 留到最后。查吊人 XII 后启动机械。前一名守卫要绕到背后跟随，后一名要引他来回跑累。'],
+['第8章','2h4','阿里安洛德迷宫','アリアンロッドの迷宮 · Arianrod','选所在房号 → 选目标 → 逐间核对结果','传送装置看的是算式结果，默认加法。找本区的宝珠就去 11，去首领前务必在 17 存档。下面可从任意房间重新规划。','全收集时怎么走','从 1 出发，按 8、21、13、14、11 的顺序取箱，再去 17 存档。走错不必重开，把当前房间填回计算器。','maze'],
+['第8章','2h5','天空城','天空城 · Celestial Castle','空中防坠 → 找安全开箱方向 → 清蝴蝶','空中摔落会离开迷宫并损失行动时间。开箱前让背后有平台，必要时搬箱换方向，防爆炸把人推下去。','藤蔓一直不消失','先卸下避敌装备，逐只击落区域内的蝴蝶。两处房间都要清。首领战准备减轻暗属性伤害，留一轮爆发应对回复。'],
+['里世界','s01','红莲迷宫 · 黄色第一层','第一層 · 黄','起点 → 搜强化武器 → α 传送','先存档再下探。若小怪消耗过大，装备避敌道具跑一圈拿装备再回来打。','传送符号怎么读','青珠图用希腊字母标主路，用英文字母标支线。第一层的 α 通向第二层。'],
+['里世界','s02','红莲迷宫 · 红色第二层','第二層 · 赤','主路 α → β → γ','先确认三号门里的强力圣杖，再去二号门找雷扎德。不要按门的数字顺序硬打。','招募后往哪走','招募是支线。切回主路，找通往绿色第三层的 γ。'],
+['里世界','s03','红莲迷宫 · 绿色第三层','セラフィックゲート · Seraphic Gate','★2 右侧玻璃 → ★3 右边缘 → ★4 锁链 → ★5 垂直下落','★2 砍右侧。下一个落点先靠右，抓住锁链转入右室。砍碎 ★5 玻璃后松开方向键，保持直落。','踩上开关为什么没用','需要从 ★5 掉下来的冲击才能启动 ★6。普通跳跃不算。隐藏队友对应宝珠门为 2 雷扎德、5 布拉姆斯、7 芙蕾。这里是原版红莲迷宫，天幻追加战另见下方。','drop']
+];
+const exits=[[],[3,10],[9,20],[1,5,16,24],[1,2,13,23],[7],[4,11,14,21],[3,6],[9,18],[3],[8,13],[10,15,17,18],[13,14],[5,12],[7,21],[8,19],[21],[12,15,20,25],[16,18,20,22],[10,14],[9,24],[1,2,12,13],[2,18],[1],[1,15],[1]];
+function pathTo(start,end){
+const seen=new Set([start]),queue=[[start]];
+for(const path of queue){const last=path.at(-1);if(last===end)return path;
+for(const next of exits[last])if(!seen.has(next)){seen.add(next);queue.push([...path,next])}}
+return []}
+const sourceRA='https://github.com/RetroAchievements/guides/wiki/Valkyrie-Profile-(Playstation)',sourceK='https://kiyukou.com/valkyrie-profile-lenneth';
+const photos={"101": [["晶石教学 · 从起跳到落地", "ra", [["看脚下的晶石。先用它垫高，再贴墙造下一级台阶。", "originals/47bd7740bde060.png"], ["把小晶石砍碎，搬到大晶石上叠高。", "originals/d18dab040a3e35.png"], ["横跳准备。站在大晶石靠近目的地的一侧。", "originals/1a35ab945ce69e.png"], ["横跳结果。击碎晶石借力弹出，适合头顶空间不足的地方。", "originals/8285e78b3a5e09.png"], ["浮台准备。对准上方可结晶的表面。", "originals/5764f5c80fe67b.png"], ["浮台结果。找正在下沉的半透明光面，趁它消失前起跳。", "originals/06e3bb957d1274.png"], ["避战时先冻住敌人，越过它再继续走。", "originals/bf3d03e38eeb0a.png"]]]], "103": [["第一章 · 地点与敌人", "ki", [["第一章地点总览，按城镇与迷宫的相对位置找路。", "originals/9e393d9585cb20.jpg"], ["地下墓地的萨满。先用弓或魔法解决后排。", "originals/6d93ace620c969.jpg"]]]], "1h1": [["实验场 · 跟着原图红线分三段走", "ki", [["图例：E 入口，S 存档，红方块是酸池，蓝方块是香水，右侧绿圆是强酸。下三图跟随红线，圈号与青珠的星号各自独立。", "originals/1b651bfb3c1955.jpg"], ["① 从左上 E 出发。② 到左下红方块浸池。③ 去右侧绿圆取强酸。④ 走到下方红花，等它萎缩再用酸。", "originals/cb20647923200e.jpg"], ["⑤ 碰左下黄色方块的花。⑥ 往上到蓝方块取香水。⑦ 从上层绕回右侧绿圆补酸。⑧ 在蓝花萎缩时用酸。", "originals/3ea029b82d01d7.jpg"], ["⑨ 回左下碰黄花，穿过红、蓝、黄花。⑩ 到右上红方块浸池。⑪ 走最上层绕开黑圆喷泉，向左过红花进首领房。", "originals/bbd6a7828be484.jpg"], ["终点敌人哈耳庇厄。遇到它说明花藤区已经通过。", "originals/668496d270e648.jpg"]]]], "105": [["湿地 · 区域定位", "ki", [["第二章地点总览。", "originals/ebbf0b732c8669.jpg"], ["尸龙外观。优先试圣属性攻击。", "originals/b094165a07c7e7.jpg"]]]], "1h2": [["机关屋 · 区域定位", "ki", [["第三章地点总览。", "originals/17d9c27ccf227e.jpg"], ["旋转房之后的奇美拉，战前备好解除异常的物品。", "originals/f6513374f58c22.jpg"]]]], "110": [["布拉姆斯城 · 事件人物", "ki", [["见到布拉姆斯后，走 A 线时选暂不交战。", "originals/5d03c6c254cb9e.jpg"]]]], "1h3": [["暗黑塔 · 去程攀爬挑战（普通通关可跳过）", "ra", [["从左侧墙面搭台，向右跳上第一处凸台。", "originals/7056858c06fd10.png"], ["站到平台边缘，把碎片叠成向左倾斜的阶梯。", "originals/2ce1aa4c001e2e.png"], ["瞄准左边台沿，利用新的晶石继续上攀。", "originals/20736fb084ade0.png"]]], ["暗黑塔 · 从首领房返回的攀爬挑战", "ra", [["从右墙起跳，落在左边的平台。", "originals/7f8d8f20f865b2.png"], ["对照图中站位，把小碎片搬到合适的高度。", "originals/8000a0e07f6fab.png"], ["查看碎片落点，调整与箱子之间的距离。", "originals/bf123f841f0ad5.png"], ["堆好碎片后从低处往上跳。", "originals/916afbc1b51e2b.png"], ["在右侧平台边制造浮台，踩稳后再跳。", "originals/a33450d6f0daa3.png"]]]], "111": [["雷扎德塔 · 人物与敌人", "ki", [["第四章地点总览。", "originals/f05ce49051f527.jpg"], ["先确认洛莲塔的事件。", "originals/edb104f855911b.jpg"], ["塔主雷扎德。", "originals/d70eca76acbe60.jpg"], ["首领战的龙牙兵，留意前排掩护。", "originals/62e68188e750c0.jpg"]]]], "final": [["巨人宫殿 · 保留平台的可选挑战", "ra", [["第一条后方通路。先瞄准左侧平台边缘。", "originals/b2378a2dc919e8.png"], ["击碎晶石，借浮台登上左侧。", "originals/a6c534e381c80e.png"], ["把晶石堆向右方，给接下来的跳跃留足距离。", "originals/f0f50fca07ac8b.png"], ["借第二个浮台上顶层。", "originals/534f6b48469b78.png"], ["另一种办法。把晶石碎片放在平台上，让角色站在碎片上。", "originals/290b361588e3a4.png"]]]], "201": [["第五章 · 地点与 A 线人物", "ki2", [["先对照城镇位置再精神集中。", "originals/31b4f711e2d551.jpg"], ["路西欧。走 A 线时记得核对神界传送。", "originals/692aab6b22e487.jpg"], ["梅尔蒂娜。招募前确认雷扎德之塔事件。", "originals/21345905c576c8.jpg"]]]], "202": [["第六章 · 区域定位", "ki2", [["先查迪潘和水中神殿的大地图位置。", "originals/88bb129d6b2f6b.jpg"]]]], "203": [["第七章 · 精灵之森", "ki2", [["本章地点总览。", "originals/27bbaa2c56d7c3.jpg"], ["进森林先向左，见到精灵再出发找材料。", "originals/673969207401ac.jpg"], ["森林中的曼德拉草。", "originals/9751014076ee95.jpg"]]]], "2h5": [["天空城 · 首领辨认", "ki2", [["J.D. 沃尔斯。准备好暗属性减伤再开战。", "originals/c985111ae57fb1.jpg"]]]]};
+function zoomShot(items,index){
+ const view=make('dialog','');view.className='viewer';
+ const tools=make('div',''),canvas=make('div',''),img=make('img',''),caption=make('p','');
+ canvas.className='scrollpic';canvas.append(img);
+ let scale=1;
+ function resize(n){
+ scale=Math.min(5,Math.max(1,n));
+ if(!img.naturalWidth)return;
+ const factor=Math.min(canvas.clientWidth/img.naturalWidth,canvas.clientHeight/img.naturalHeight)*scale;
+ img.style.maxWidth=img.style.maxHeight='none';img.style.width=Math.floor(img.naturalWidth*factor)+'px';img.style.height='auto';
+ canvas.scrollLeft=(canvas.scrollWidth-canvas.clientWidth)/2;canvas.scrollTop=(canvas.scrollHeight-canvas.clientHeight)/2;
+ }
+ function show(i){index=(i+items.length)%items.length;const [text,src]=items[index];caption.textContent=(index+1)+' / '+items.length+'　'+text;img.alt=text;img.onload=()=>resize(1);img.src=src}
+ const actions=[['－',()=>resize(scale-.5)],['＋',()=>resize(scale+.5)],['看全图',()=>resize(1)],['关闭',()=>view.close()]];
+ if(items.length>1)actions.unshift(['上一张',()=>show(index-1)],['下一张',()=>show(index+1)]);
+ for(const [label,action] of actions){const b=make('button',label);b.onclick=action;tools.append(b)}
+ const onsize=()=>resize(scale);window.addEventListener('resize',onsize);
+ view.onkeydown=e=>{if(e.key==='ArrowRight')show(index+1);if(e.key==='ArrowLeft')show(index-1);e.stopPropagation()};
+ img.onclick=()=>resize(scale===1?2:1);view.onclose=()=>{window.removeEventListener('resize',onsize);view.remove()};
+ view.append(tools,canvas,caption);document.body.append(view);view.showModal();show(index)
+}
+function gallery(box,key){
+ for(const [title,origin,items] of photos[key]||[]){
+ const wrap=make('div','');wrap.className='gallery';
+ wrap.append(make('h3',title));
+ const source=make('a',origin==='ra'?'RetroAchievements · PS 原攻略 ↗':'キユコブ · 原攻略 ↗');
+ source.href=origin==='ra'?sourceRA:sourceK+(origin==='ki2'?'-2':'');
+ wrap.append(make('small',origin==='ra'?'　游戏截图':'　攻略配图'));
+ wrap.append(source);
+ for(const [i,[caption,url]] of items.entries()){
+ const row=make('figure',''),pic=make('img',''),button=make('button',''),info=make('figcaption','');
+ button.className='photo';info.append(make('b',String(i+1).padStart(2,'0')+'　'),caption);
+ pic.referrerPolicy='no-referrer';pic.alt=caption;pic.loading='lazy';pic.decoding='async';
+ let fallback=make('a','图片暂时无法显示，打开原攻略 ↗');fallback.href=source.href;fallback.hidden=true;
+ pic.onerror=()=>{button.hidden=true;fallback.hidden=false};
+ pic.src=url;button.title='点击放大';button.onclick=()=>zoomShot(items,i);button.append(pic);row.append(info,button,fallback);wrap.append(row)}
+ box.append(wrap)
+ }}
+const make=(tag,txt)=>{const n=document.createElement(tag);n.textContent=txt;return n};
+function maze(panel){
+ const row=make('div','');row.className='fields';const result=make('p','');
+ function field(title,v){const label=make('label',title),s=make('select','');for(let i=1;i<=25;i++){let opt=make('option',i+({11:' 宝珠',17:' 存档',25:' 首领'}[i]||''));opt.value=i;s.append(opt)}s.value=v;s.onchange=update;label.append(s);row.append(label);return s}
+ const from=field('当前房间 ',1),to=field('目标 ',11);
+ function update(){const p=pathTo(+from.value,+to.value);result.textContent=p.length===1?'已在目标房间':p.length?'走 '+(p.length-1)+' 次传送　'+p.join(' → '):'无法到达';}
+ update();panel.append(row,result)
+}
+function turn(panel,arrows){
+ const group=make('div',''),status=make('p','');let done=0;group.className='arrows';
+ function refresh(){[...group.children].forEach((n,i)=>n.className=i<done?'past':i===done?'on':'');status.textContent=done===15?'已走完，准备首领战':'下一步　'+(done+1)+' / 15　'+arrows.split(' ')[done]}
+ arrows.split(' ').forEach((d,i)=>{let btn=make('button',d);btn.onclick=()=>{done=i+1;refresh()};group.append(btn)});
+ const reset=make('button','重新走');reset.onclick=()=>{done=0;refresh()};refresh();panel.append(group,status,reset)}
+function entry(tab,key,name,jp,route,body,head,hint,id){
+ let box=make('section','');box.className='dungeon';
+ let href='https://www.seiju.info/vp/chart/'+(key[0]==='s'?'seraphic':'chart'+key[0])+'.html#'+key.slice(1);
+ box.innerHTML='<small>'+tab+'　 /　'+(key[1]==='h'?'HARD':'探索')+'</small><h2>'+name+'</h2><div class="alias">'+jp+'</div><p class="way">'+route+'</p><p>'+body+'</p>';
+ const link=make('a','查看原攻略　·　'+name+'　↗ 联网');link.href=href;link.className='original';box.insertBefore(link,box.querySelector('.way'));
+ gallery(box,key);
+ if(id==='maze')maze(box);if(id==='turn')turn(box,route);
+ let detail=make('details','');detail.innerHTML='<summary>'+head+'</summary><p>'+hint+'</p>';box.append(detail);
+
+ if(key[0]==='1' && !['110','111'].includes(key)){let cn=make('a','中文图文 ↗');cn.href='https://www.bilibili.com/opus/755801608772648983';box.append(cn)}
+ return box}
+
+
+const chapters=[
+['入门','第一战怎么打','四个面键各管一名队员。先单按，记下谁出手慢、谁能挑空。再用两个人练接力，最后加上法师。',[],['总是接不上决之技','先让出招慢的角色起手，等攻击快要命中再按下一人。看连击槽而非按键速度，冲到 100 后按画面提示发动决之技。优先用多段招式接下一棒。'],['经验少，法师又常在等待','想练级就追击浮空敌人，让魔晶石掉出来。想缩短等待就追打倒地的敌人，争取紫炎石。别一次把所有人的攻击都按完。']],
+['入门','每章结束前留一分钟','精神集中找事件，先安排限时招募和目标迷宫，再花剩余时间探索。神界评价和封印值是两个不同的数。',['已建立两个轮换的记忆卡存档'],['如何避免送错人','对照当章神界要求挑人，先检查勇者适性和指定技能。传送前另存一格，预览下一章队伍是否还剩可靠的输出和治疗。准备走 A 线时，别为了降封印值把神界评价耗尽。']],
+['第1章','先练会留人和传送','先完成佐尔德地下墓地。需要练习时选一组普通敌人，试着用晶石搭台阶、冻住敌人，再从背后先手。',['确认神界要求，安排首名传送人选'],['第一章该看哪个数','这一章先看勇者适性是否达到 40。把准备送走的人和准备长期培养的人分开。']],
+['第2章','萨雷尔诺实验场遗迹','Hard 路线的第一颗宝珠在实验场。湿地的水面下也值得搜索。',['◆ 萨雷尔诺实验场遗迹 · 1/8'],['湿地的尸龙打不动','换圣属性攻击，检查背包里的圣属性晶石。先另存一格再消耗稀有道具。']],
+['第3章','奇岩洞窟与机关','先去卡米尔村找卡修尔。洞窟没有出现时先核对是否已经招募。',['已确认卡修尔入队'],['遇到射出冷冻光线的柱子','让光线反射回柱子，把柱子冻住再挥剑。一次反射够不到时，换角度布置第二次反射。']],
+['第4章','进塔前单独存一格','Hard 去暗黑塔拿第二颗。随后在弗伦斯堡处理洛莲塔事件，预留时间一口气完成雷扎德之塔。',['◆ 暗黑塔 · 2/8','已留进塔前记忆卡档','已留章末换盘前记忆卡档'],['找不到塔里的首领','先检查两侧水晶是否点亮，再看本页雷扎德之塔的分岔指引。进首领房间前补好回复和复活手段。走 A 线务必查看 A 线页。']],
+['换盘','第四章结束 → 第五章','在第四章结束前用游戏内存档点另存一格。确认读档或结束第四章后，如果游戏提示换盘，应用会自动备份记忆卡并载入同一语言的对应光盘。请等几秒，不要重启。如果提示一直未消失，可在「换盘」菜单手动载入提示中的光盘。',['已备份第四章存档','第五章已恢复中文并另存新档','重新启动后能从第二盘读档'],['换盘时能否保留汉化','本机已配置日文初版和天幻 1.04 双盘。四个盘位共享记忆卡，换盘前自动备份。已用模拟第四章进度测试中文双盘切换和第五章存读档。'],['中文换盘卡住时','确认保留第四章游戏内存档后，点「重启到 日文 CD1」，读取该档再打到换盘提示，点「载入 日文 CD2」。第五章找到存档点后另存新档，点「重启到 中文 CD2」并读取新档。此方案待实测。']],
+['第5章','炎之城塞','Hard 的第三颗宝珠在这里。先做精神集中，确认两位 A 线关键同伴的事件，再决定送谁上神界。',['◆ 炎之城塞 · 3/8'],['少了一位法师','回看第四章雷扎德之塔是否击败塔主。若只进塔就离开，保留现有档，再查第四章的分支档。']],
+['第6章','水中神殿','拿到本章宝珠后，离开前对照背包。走 A 线要在结束本章前检查封印值和神界传送记录。',['◆ 水中神殿 · 4/8','已保留第六章末的分支档']],
+['第7章','古代坟墓 · 阿蒙提','这里有两颗。第一颗拿到时记一下房间，不要拿了一颗就结束探索。',['◆ 古代坟墓 · 第一颗 5/8','◆ 古代坟墓 · 第二颗 6/8']],
+['第8章','先搜集，再进终局','两处迷宫各有一颗。预留前往结局地点的时间，进入最终路线前另存。',['◆ 天空城 · 7/8','◆ 阿里安洛德迷宫 · 8/8','已保留最终首领战前的记忆卡档']],
+['A 线','保守路线 · 分阶段展开','Normal 或 Hard。以下按较早完成关键事件的打法安排，时间和数值留有余量。勾选进度不会改动游戏。',[],['第 2～3 章 · 先看三处事件','访问铃兰草原、杰拉贝伦和布拉姆斯城。在城里选择暂不交战。首次访问等事件可以降低封印值，已经触发过就不要重复跑。'],['第 4 章 · 离开前检查','击败雷扎德，章末前摘下尼伯龙根指环。传送英灵会提高封印值，传送后再核对数值。'],['第 5～6 章 · 人选和封印值','招募梅尔蒂娜（Mystina）和路西欧（Lucian）。建议第 5 章送路西欧去神界，第 6 章结束前争取把封印值降到 30 以下。这是保守目标，另有攻略提及 37，不能只靠数字判断。'],['第 7～8 章 · 检查剧情','确认看过路西欧在神界的特殊事件。第 8 章精神集中后，若出现铃兰草原事件，在时限内前往。未出现时先检查关键同伴、传送和封印值，避免覆盖前一章存档。']],
+['里世界','红莲迷宫与天幻追加挑战','从最终首领前的存档开始准备。Hard 的 8 颗宝珠供隐藏迷宫开门使用，顶部统计记录累计收集数，不会因用掉宝珠减少。',[],['如何进里世界','先在表世界击败昂翼天使，取得里世界之瞳。装备它切入里世界，卸下返回表世界。第一次切换前单独存档。'],['第一场几乎打不出伤害','优先检查武器和魔杖的攻击数值。先测试物理、魔法各一轮，低伤害的队员改做连击和辅助。不同天使的强弱项会变，别把第一场的组合固定到底。']]]
+const el=id=>document.getElementById(id),q=document.querySelector('input'),labels=[...new Set(['原图集',...chapters.map(c=>c[0])])],key='lenneth-guide-v1';let state={tab:'入门',done:{}},offline=false;
+try{const s=JSON.parse(localStorage.getItem(key));if(s&&labels.includes(s.tab)&&s.done)state=s}catch{offline=true}
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{offline=true}}
+function stats(){let n=0;chapters.forEach((c,i)=>c[3].forEach((t,j)=>{if(t.startsWith('◆')&&state.done[i+'-'+j])n++}));document.querySelector('progress').value=n;el('stats').textContent='红莲宝珠　'+n+' / 8　 ·　'+(offline?'本次会话记录':'手动记录')}
+function draw(){
+let term=q.value.trim().toLowerCase().replace(/雷扎特|雷扎德·瓦雷斯|雷札德/g,'雷扎德').replace('阿蒙蒂','阿蒙提').replace('阿里安罗德','阿里安洛德').replace('萨雷诺','萨雷尔诺');el('pages').replaceChildren();
+for(const b of el('tabs').children)b.className=!term&&b.textContent===state.tab?'on':'';
+chapters.forEach(([tab,title,intro,tasks,...tips],i)=>{
+if(term?!JSON.stringify(chapters[i]).toLowerCase().includes(term):tab!==state.tab)return;
+let page=document.createElement('section');page.innerHTML='<small>'+tab+'</small><h2>'+title+'</h2><p>'+intro+'</p>';
+tasks.forEach((t,j)=>{let id=i+'-'+j,l=document.createElement('label'),box=document.createElement('input');box.type='checkbox';box.checked=!!state.done[id];box.onchange=()=>{state.done[id]=box.checked;save();stats()};l.append(box,t);page.append(l)});
+tips.forEach(([head,body])=>{let d=document.createElement('details');d.innerHTML='<summary>'+head+'</summary><p>'+body+'</p>';page.append(d)});el('pages').append(page)});
+if(!term && state.tab==='原图集'){
+ const head=make('section','');head.append(make('h2','按地点查图'),make('p','20 张 PS 游戏截图 · 24 张攻略配图。点击下列标题展开，点图放大。图片可离线查看，青珠原文需要联网。'));el('pages').append(head);
+ for(const [key,groups] of Object.entries(photos).sort((a,b)=>a[0].localeCompare(b[0]))){
+ const t=atlas.find(x=>x[1]===key);
+ const fold=make('details',''),n=groups.reduce((sum,g)=>sum+g[2].length,0);
+ fold.append(make('summary',(t?t[0]+'　'+t[2]:'第8章　巨人宫殿')+'　· '+n+' 张'));
+ gallery(fold,key);el('pages').append(fold)}return}
+const ordered=term?[...atlas].sort((a,b)=>Number(b[2].includes(term))-Number(a[2].includes(term))):atlas;
+for(const item of ordered)if(term?(item.join(' ')+JSON.stringify(photos[item[1]]||[])).toLowerCase().includes(term):item[0]===state.tab){const node=entry(...item);if(term&&item[2].includes(term))el('pages').prepend(node);else el('pages').append(node)}
+if(term?('巨人宫殿 终局 平台 挑战 Jotunheim'.toLowerCase().includes(term)):state.tab==='第8章'){const final=make('section','');gallery(final,'final');el('pages').append(final)}
+if(!el('pages').children.length)el('pages').textContent='没有匹配项，试试章节、宝珠、路西欧或换盘。';stats()}
+for(const tab of labels){let b=document.createElement('button');b.textContent=tab;b.onclick=()=>{q.value='';state.tab=tab;save();draw();scrollTo(0,0)};el('tabs').append(b)}
+q.oninput=()=>{draw();scrollTo(0,0)};onkeydown=e=>{if((e.metaKey||e.ctrlKey)&&e.key==='f'){e.preventDefault();q.select();q.focus()}if(e.key==='Escape'&&!document.querySelector('dialog[open]')){q.value='';draw()}};draw();document.querySelector('.on')?.scrollIntoView({block:'nearest',inline:'nearest'});
+</script></html>
