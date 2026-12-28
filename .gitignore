@@ -1,9 +1,7 @@
-# Only include source and selected docs. Keep local game data and build products private.
+# 仅跟踪应用源码、测试、文档和开场后存档。
 /*
 !/.gitignore
-!/.gitmodules
 !/readme.md
-!/patches/
 !/VP/
 /VP/*
 !/VP/*.h
@@ -34,12 +32,5 @@
 !/VP/QA*/*.sh
 !/VP/QA*/*.py
 !/VP/StartSave/run.c
-!/d2r-work/
-/d2r-work/*
-!/d2r-work/out/
-/d2r-work/out/*
-!/d2r-work/out/macapp/
-/d2r-work/out/macapp/*
-!/d2r-work/out/macapp/使用说明.md
 !/VP/StartSave/开场后-普通难度.mcr
 !/VP/StartSave/README.md

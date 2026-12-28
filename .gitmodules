@@ -1,9 +1,0 @@
-[submodule "NX2Apple"]
-	path = NX2Apple
-	url = https://github.com/LNPANDY/NX2Apple.git
-[submodule "d2r-mobile"]
-	path = d2r-mobile
-	url = https://github.com/jhaizhou-ops/d2r-mobile.git
-[submodule "nxnative"]
-	path = nxnative
-	url = https://github.com/seedds/nxnative.git
