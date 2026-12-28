@@ -63,7 +63,7 @@
 - `Lenneth.mcr` 是 128 KiB 的正式记忆卡。换盘前和首次使用相关金手指前，应用会另存带时间戳的备份。
 - `即时存档-1.vps` 至 `即时存档-3.vps` 保存模拟器状态。换核心或升级应用前，建议额外留一份游戏内存档。
 - **恢复整张记忆卡会替换卡内所有记录。** 先完全退出应用，复制整个存档目录到安全位置，再将选定的备份复制为 `Lenneth.mcr`，重新打开并用 Continue 核对。
-- 源码附带[普通难度开场后存档](VP/StartSave/开场后-普通难度.mcr)，成品下载页提供同一份 `Lenneth-Starter-Save.zip`。请按[存档导入说明](VP/StartSave/README.md)操作。不要用 `VP/QA4/` 中的模拟章节测试卡替换正式进度。
+- 源码附带[普通难度开场后存档](VP/StartSave/开场后-普通难度.mcr)，DMG 内的「开场后存档（可选）」文件夹提供同一份记忆卡。请按[存档导入说明](VP/StartSave/README.md)操作。不要用 `VP/QA4/` 中的模拟章节测试卡替换正式进度。
 
 ### 换盘与画面
 
@@ -166,8 +166,8 @@ DM_ROOT="$PWD/d2r-work" bash d2r-mobile/dm/tools/mac_app.sh
 
 ## 从私有 GitHub 仓库恢复工作区
 
-[Releases 下载页](https://github.com/LezardZhang/mac-game-workspace/releases)提供应用及大型资源。只玩游戏时下载对应应用即可。Git 中保留源码、测试脚本和第三方项目的版本引用，个人存档和本机测试状态不随仓库发布。
+[Releases 下载页](https://github.com/LezardZhang/mac-game-workspace/releases/latest)仅发布《北欧女神·蕾娜斯》。下载 `Lenneth-1.0-macOS.dmg` 并将游戏拖入「应用程序」即可。Git 中保留源码、测试脚本和第三方项目的版本引用，个人存档和本机测试状态不随仓库发布。
 
 1. 克隆后在根目录执行 `git submodule update --init --recursive`，获取 NX2Apple、nxnative 和 D2R Mobile 的指定版本。
 2. 只在全新检出的 D2R Mobile 子模块中执行 `git -C d2r-mobile apply ../patches/d2r-plus.patch`，恢复本地 Plus 改动。已有修改的工作区无需重复应用。打包 D2R Plus 所需的本地构建缓存和输入数据需另行准备。
-3. 重新构建北欧女神时，将 `VP-build-resources.zip` 解压到仓库根目录，将 `VP.zip` 原样放在 `VP/Source/VP.zip`。执行 `(cd VP && python3 prepare.py && bash build-player.sh)`。也可以直接从已解压的 Lenneth 应用的 `Contents/Resources/Discs/` 复制四个盘位和播放列表到 `VP/Discs/`，跳过镜像准备步骤。
+3. 要用安装包中的资源重新构建北欧女神，请从应用的 `Contents/Resources/` 复制 `Discs/`、`Lenneth.icns` 至 `VP/`，将 `guide.html` 和 `originals/` 复制到 `VP/Guide/`。将 `Contents/Frameworks/Core.dylib` 复制为 `VP/Runtime/pcsx_rearmed_libretro.dylib` 后执行 `bash VP/build-player.sh`。重新生成攻略还需要本地的 `VP/Guide/store.js`。
